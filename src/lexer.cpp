@@ -39,6 +39,9 @@ Token Lexer::next() {
     case ';':
         cur = Token(TokenKind::Semicolon, ";");
         break;
+    case ',':
+        cur = Token(TokenKind::Comma, ",");
+        break;
     case '+':
         cur = Token(TokenKind::Plus, "+");
         break;
@@ -51,6 +54,27 @@ Token Lexer::next() {
     case '/':
         cur = Token(TokenKind::Slash, "/");
         break;
+    case '=':
+        cur = Token(TokenKind::Assign, "=");
+        break;
+    case '\'': {
+        // char literal: single character or escaped char
+        if (idx >= src.size()) { cur = Token(TokenKind::Unknown, ""); break; }
+        char ch = src[idx++];
+        if (ch == '\\' && idx < src.size()) {
+            char esc = src[idx++];
+            switch (esc) {
+                case 'n': ch = '\n'; break;
+                case 't': ch = '\t'; break;
+                case '\\': ch = '\\'; break;
+                case '\'': ch = '\''; break;
+                default: ch = esc; break;
+            }
+        }
+        // consume optional closing quote
+        if (idx < src.size() && src[idx] == '\'') idx++;
+        cur = Token(TokenKind::CharLiteral, std::string(1, ch), static_cast<long long>(static_cast<unsigned char>(ch)));
+        break; }
     default:
         cur = Token(TokenKind::Unknown, std::string(1, c));
         break;
@@ -91,5 +115,6 @@ Token Lexer::lexIdentOrKeyword() {
     std::string s = src.substr(start, idx - start);
     if (s == "int") return Token(TokenKind::IntKeyword, s);
     if (s == "return") return Token(TokenKind::ReturnKeyword, s);
+    if (s == "char") return Token(TokenKind::CharKeyword, s);
     return Token(TokenKind::Identifier, s);
 }

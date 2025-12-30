@@ -12,10 +12,14 @@ enum class TokenKind {
     LBrace,
     RBrace,
     Semicolon,
+    Comma,
     Plus,
     Minus,
     Star,
     Slash,
+    Assign,
+    CharKeyword,
+    CharLiteral,
     Unknown
 };
 

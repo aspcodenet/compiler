@@ -2,6 +2,7 @@
 #include "lexer.h"
 #include "ast.h"
 #include <memory>
+#include <vector>
 
 class Parser {
 public:
@@ -14,9 +15,16 @@ private:
     std::unique_ptr<ReturnStmt> parseReturn();
     std::unique_ptr<Expr> parseExpr();
 
+    // statement helpers
+    std::vector<std::unique_ptr<Stmt>> parseVarDecls(TypeKind t);
+
     // expression helpers
     std::unique_ptr<Expr> parsePrimary();
     std::unique_ptr<Expr> parseBinaryRhs(int exprPrec, std::unique_ptr<Expr> lhs);
+
+    // parameters / calls
+    std::vector<std::unique_ptr<Param>> parseParamList();
+    std::vector<std::unique_ptr<Expr>> parseArgList();
 
     Lexer &lexer;
 };

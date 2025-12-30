@@ -8,14 +8,16 @@ static void expect(Lexer &lex, TokenKind kind, const char *msg) {
 
 std::unique_ptr<TranslationUnit> Parser::parse() {
     auto tu = std::make_unique<TranslationUnit>();
+    std::cerr << "[debug] Parser::parse starting, first token kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
     while (lexer.peek().kind != TokenKind::End) {
+        std::cerr << "[debug] Parser::parse about to parse a function\n";
         tu->functions.push_back(parseFunction());
     }
     return tu;
 }
 
 std::unique_ptr<FunctionDecl> Parser::parseFunction() {
-    // expect: int IDENT () { return NUMBER; }
+    // expect: int IDENT () { ... }
     expect(lexer, TokenKind::IntKeyword, "expected 'int'");
     lexer.next();
     if (lexer.peek().kind != TokenKind::Identifier) throw std::runtime_error("expected identifier");
@@ -23,12 +25,26 @@ std::unique_ptr<FunctionDecl> Parser::parseFunction() {
     lexer.next();
     expect(lexer, TokenKind::LParen, "expected '('");
     lexer.next();
+    std::cerr << "[debug] after LParen, token kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
+    auto func = std::make_unique<FunctionDecl>(name);
+    // parse parameter list (maybe empty)
+    if (lexer.peek().kind != TokenKind::RParen) {
+        func->params = parseParamList();
+    }
+    std::cerr << "[debug] before expecting RParen, token kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
     expect(lexer, TokenKind::RParen, "expected ')'");
     lexer.next();
     expect(lexer, TokenKind::LBrace, "expected '{'");
     lexer.next();
-    auto func = std::make_unique<FunctionDecl>(name);
     while (lexer.peek().kind != TokenKind::RBrace && lexer.peek().kind != TokenKind::End) {
+        std::cerr << "[debug] parseFunction: next token kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
+        if (lexer.peek().kind == TokenKind::IntKeyword || lexer.peek().kind == TokenKind::CharKeyword) {
+            TypeKind t = lexer.peek().kind == TokenKind::IntKeyword ? TypeKind::Int : TypeKind::Char;
+            lexer.next();
+            auto decls = parseVarDecls(t);
+            for (auto &d : decls) func->body.push_back(std::move(d));
+            continue;
+        }
         func->body.push_back(parseStatement());
     }
     expect(lexer, TokenKind::RBrace, "expected '}'");
@@ -40,6 +56,18 @@ std::unique_ptr<Stmt> Parser::parseStatement() {
     if (lexer.peek().kind == TokenKind::ReturnKeyword) {
         return parseReturn();
     }
+    if (lexer.peek().kind == TokenKind::Identifier) {
+        std::string name = lexer.peek().text;
+        lexer.next();
+        if (lexer.peek().kind == TokenKind::Assign) {
+            lexer.next();
+            auto rhs = parseExpr();
+            expect(lexer, TokenKind::Semicolon, "expected ';'");
+            lexer.next();
+            return std::make_unique<AssignStmt>(name, std::move(rhs));
+        }
+    }
+    std::cerr << "[debug] unsupported statement: kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
     throw std::runtime_error("unsupported statement");
 }
 
@@ -71,6 +99,24 @@ std::unique_ptr<Expr> Parser::parsePrimary() {
         lexer.next();
         return std::make_unique<IntegerLiteral>(v);
     }
+    if (lexer.peek().kind == TokenKind::CharLiteral) {
+        long long v = lexer.peek().value;
+        lexer.next();
+        return std::make_unique<IntegerLiteral>(v);
+    }
+    if (lexer.peek().kind == TokenKind::Identifier) {
+        std::string name = lexer.peek().text;
+        lexer.next();
+        // function call? identifier followed by '('
+        if (lexer.peek().kind == TokenKind::LParen) {
+            lexer.next();
+            auto args = parseArgList();
+            expect(lexer, TokenKind::RParen, "expected ')'");
+            lexer.next();
+            return std::make_unique<CallExpr>(name, std::move(args));
+        }
+        return std::make_unique<VarRef>(name);
+    }
     if (lexer.peek().kind == TokenKind::LParen) {
         lexer.next();
         auto e = parseExpr();
@@ -78,6 +124,7 @@ std::unique_ptr<Expr> Parser::parsePrimary() {
         lexer.next();
         return e;
     }
+    std::cerr << "[debug] unsupported expression: kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
     throw std::runtime_error("unsupported expression");
 }
 
@@ -107,4 +154,52 @@ std::unique_ptr<Expr> Parser::parseBinaryRhs(int exprPrec, std::unique_ptr<Expr>
 std::unique_ptr<Expr> Parser::parseExpr() {
     auto lhs = parsePrimary();
     return parseBinaryRhs(0, std::move(lhs));
+}
+
+std::vector<std::unique_ptr<Stmt>> Parser::parseVarDecls(TypeKind t) {
+    std::vector<std::unique_ptr<Stmt>> res;
+    for (;;) {
+        if (lexer.peek().kind != TokenKind::Identifier) throw std::runtime_error("expected identifier in declaration");
+        std::string name = lexer.peek().text;
+        lexer.next();
+        std::unique_ptr<Expr> init;
+        if (lexer.peek().kind == TokenKind::Assign) {
+            lexer.next();
+            init = parseExpr();
+        }
+        res.push_back(std::make_unique<VarDecl>(t, name, std::move(init)));
+        if (lexer.peek().kind == TokenKind::Comma) { lexer.next(); continue; }
+        break;
+    }
+    expect(lexer, TokenKind::Semicolon, "expected ';'");
+    lexer.next();
+    return res;
+}
+
+std::vector<std::unique_ptr<Param>> Parser::parseParamList() {
+    std::vector<std::unique_ptr<Param>> res;
+    std::cerr << "[debug] parseParamList: next token kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
+    for (;;) {
+        if (lexer.peek().kind != TokenKind::IntKeyword && lexer.peek().kind != TokenKind::CharKeyword) throw std::runtime_error("expected type in parameter list");
+        TypeKind t = lexer.peek().kind == TokenKind::IntKeyword ? TypeKind::Int : TypeKind::Char;
+        lexer.next();
+        if (lexer.peek().kind != TokenKind::Identifier) throw std::runtime_error("expected parameter name");
+        std::string name = lexer.peek().text;
+        lexer.next();
+        res.push_back(std::make_unique<Param>(t, name));
+        if (lexer.peek().kind == TokenKind::Comma) { lexer.next(); continue; }
+        break;
+    }
+    return res;
+}
+
+std::vector<std::unique_ptr<Expr>> Parser::parseArgList() {
+    std::vector<std::unique_ptr<Expr>> res;
+    if (lexer.peek().kind == TokenKind::RParen) return res;
+    for (;;) {
+        res.push_back(parseExpr());
+        if (lexer.peek().kind == TokenKind::Comma) { lexer.next(); continue; }
+        break;
+    }
+    return res;
 }

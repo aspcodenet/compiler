@@ -31,8 +31,42 @@ struct ReturnStmt : Stmt {
     explicit ReturnStmt(std::unique_ptr<Expr> e) : expr(std::move(e)) {}
 };
 
+enum class TypeKind { Int, Char };
+
+struct VarDecl : Stmt {
+    TypeKind type;
+    std::string name;
+    std::unique_ptr<Expr> init;
+    VarDecl(TypeKind t, std::string n, std::unique_ptr<Expr> i)
+        : type(t), name(std::move(n)), init(std::move(i)) {}
+};
+
+struct VarRef : Expr {
+    std::string name;
+    explicit VarRef(std::string n) : name(std::move(n)) {}
+};
+
+struct AssignStmt : Stmt {
+    std::string name;
+    std::unique_ptr<Expr> expr;
+    AssignStmt(std::string n, std::unique_ptr<Expr> e) : name(std::move(n)), expr(std::move(e)) {}
+};
+
+struct Param : Node {
+    TypeKind type;
+    std::string name;
+    Param(TypeKind t, std::string n) : type(t), name(std::move(n)) {}
+};
+
+struct CallExpr : Expr {
+    std::string callee;
+    std::vector<std::unique_ptr<Expr>> args;
+    CallExpr(std::string c, std::vector<std::unique_ptr<Expr>> a) : callee(std::move(c)), args(std::move(a)) {}
+};
+
 struct FunctionDecl : Node {
     std::string name;
+    std::vector<std::unique_ptr<Param>> params;
     std::vector<std::unique_ptr<Stmt>> body;
     explicit FunctionDecl(std::string n) : name(std::move(n)) {}
 };

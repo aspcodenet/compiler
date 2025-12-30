@@ -1,8 +1,13 @@
 #pragma once
 #include "ast.h"
 #include <string>
+#include <unordered_map>
+#include <sstream>
 
 enum class Arch { X86, X86_64 };
+
+struct SymInfo { int offset; TypeKind type; int size; };
+using SymMap = std::unordered_map<std::string, SymInfo>;
 
 class CodeGen {
 public:
@@ -10,6 +15,6 @@ public:
     std::string generate(const TranslationUnit &tu);
 
 private:
-    void emitExpr(const Expr *e, std::ostringstream &out) const;
+    void emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym) const;
     Arch arch;
 };
