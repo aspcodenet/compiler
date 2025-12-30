@@ -1,0 +1,33 @@
+# Build artifacts
+/c0.exe
+*.exe
+*.o
+*.obj
+*.dll
+*.lib
+*.a
+/build/
+/bin/
+
+# Generated assembly/test outputs
+test/out_*.s
+test/expr_out_*.s
+
+# Temporary files
+*~
+*.swp
+*.swo
+*.tmp
+*.log
+
+# Editor/IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+dump_tokens
