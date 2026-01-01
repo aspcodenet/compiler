@@ -10,10 +10,51 @@ std::unique_ptr<TranslationUnit> Parser::parse() {
     auto tu = std::make_unique<TranslationUnit>();
     std::cerr << "[debug] Parser::parse starting, first token kind=" << static_cast<int>(lexer.peek().kind) << " text='" << lexer.peek().text << "'\n";
     while (lexer.peek().kind != TokenKind::End) {
-        std::cerr << "[debug] Parser::parse about to parse a function\n";
+        if (lexer.peek().kind == TokenKind::IntKeyword || lexer.peek().kind == TokenKind::CharKeyword) {
+            // lookahead to decide if this is a function or a global
+            Lexer save = lexer;               // copy lexer state for lookahead
+            TokenKind tk = lexer.peek().kind; // type token (int/char)
+            lexer.next();                     // consume type
+            if (lexer.peek().kind == TokenKind::Identifier) {
+                lexer.next(); // consume identifier
+                if (lexer.peek().kind == TokenKind::LParen) {
+                    lexer = save; // restore and parse function
+                    tu->functions.push_back(parseFunction());
+                    continue;
+                }
+            }
+            // not a function => restore and parse global(s)
+            lexer = save;
+            lexer.next(); // consume the type token so parseGlobalDecls sees the identifier
+            TypeKind t = tk == TokenKind::IntKeyword ? TypeKind::Int : TypeKind::Char;
+            auto gdecls = parseGlobalDecls(t);
+            for (auto &g : gdecls) tu->globals.push_back(std::move(g));
+            continue;
+        }
+        // otherwise assume function (or error)
         tu->functions.push_back(parseFunction());
     }
     return tu;
+}
+
+std::vector<std::unique_ptr<GlobalVarDecl>> Parser::parseGlobalDecls(TypeKind t) {
+    std::vector<std::unique_ptr<GlobalVarDecl>> res;
+    for (;;) {
+        if (lexer.peek().kind != TokenKind::Identifier) throw std::runtime_error("expected identifier in global declaration");
+        std::string name = lexer.peek().text;
+        lexer.next();
+        std::unique_ptr<Expr> init;
+        if (lexer.peek().kind == TokenKind::Assign) {
+            lexer.next();
+            init = parseExpr();
+        }
+        res.push_back(std::make_unique<GlobalVarDecl>(t, name, std::move(init)));
+        if (lexer.peek().kind == TokenKind::Comma) { lexer.next(); continue; }
+        break;
+    }
+    expect(lexer, TokenKind::Semicolon, "expected ';' after global declaration");
+    lexer.next();
+    return res;
 }
 
 std::unique_ptr<FunctionDecl> Parser::parseFunction() {

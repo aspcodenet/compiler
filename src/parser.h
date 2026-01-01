@@ -14,6 +14,7 @@ private:
     std::unique_ptr<Stmt> parseStatement();
     std::unique_ptr<ReturnStmt> parseReturn();
     std::unique_ptr<Expr> parseExpr();
+    std::vector<std::unique_ptr<GlobalVarDecl>> parseGlobalDecls(TypeKind t);
 
     // statement helpers
     std::vector<std::unique_ptr<Stmt>> parseVarDecls(TypeKind t);

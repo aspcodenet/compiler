@@ -1,5 +1,6 @@
 .intel_syntax noprefix
-.global main
+.text
+.global add
 add:
     push rbp
     mov rbp, rsp
@@ -15,6 +16,7 @@ add:
     add rsp, 16
     pop rbp
     ret
+.global main
 main:
     push rbp
     mov rbp, rsp

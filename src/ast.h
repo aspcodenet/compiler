@@ -41,6 +41,16 @@ struct VarDecl : Stmt {
         : type(t), name(std::move(n)), init(std::move(i)) {}
 };
 
+struct GlobalVarDecl : Node {
+    TypeKind type;
+    std::string name;
+    std::unique_ptr<Expr> init;
+    GlobalVarDecl(TypeKind t, std::string n, std::unique_ptr<Expr> i)
+        : type(t), name(std::move(n)), init(std::move(i)) {}
+};
+
+
+
 struct VarRef : Expr {
     std::string name;
     explicit VarRef(std::string n) : name(std::move(n)) {}
@@ -73,4 +83,5 @@ struct FunctionDecl : Node {
 
 struct TranslationUnit : Node {
     std::vector<std::unique_ptr<FunctionDecl>> functions;
+    std::vector<std::unique_ptr<GlobalVarDecl>> globals;
 };

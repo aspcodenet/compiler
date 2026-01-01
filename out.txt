@@ -1,0 +1,1854 @@
+
+test/global_x64.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000140001000 <__mingw_invalidParameterHandler>:
+   140001000:	c3                   	ret
+   140001001:	0f 1f 40 00          	nopl   0x0(%rax)
+   140001005:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000100c:	00 00 00 00 
+
+0000000140001010 <__tmainCRTStartup>:
+   140001010:	41 57                	push   %r15
+   140001012:	41 56                	push   %r14
+   140001014:	41 55                	push   %r13
+   140001016:	41 54                	push   %r12
+   140001018:	55                   	push   %rbp
+   140001019:	57                   	push   %rdi
+   14000101a:	56                   	push   %rsi
+   14000101b:	53                   	push   %rbx
+   14000101c:	48 83 ec 58          	sub    $0x58,%rsp
+   140001020:	b8 30 00 00 00       	mov    $0x30,%eax
+   140001025:	65 67 48 8b 00       	mov    %gs:(%eax),%rax
+   14000102a:	48 8b 70 08          	mov    0x8(%rax),%rsi
+   14000102e:	48 8b 1d fb 33 00 00 	mov    0x33fb(%rip),%rbx        # 140004430 <.refptr.__native_startup_lock>
+   140001035:	48 8b 3d 4c 71 00 00 	mov    0x714c(%rip),%rdi        # 140008188 <__imp_Sleep>
+   14000103c:	eb 12                	jmp    140001050 <__tmainCRTStartup+0x40>
+   14000103e:	66 90                	xchg   %ax,%ax
+   140001040:	48 39 c6             	cmp    %rax,%rsi
+   140001043:	0f 84 b7 00 00 00    	je     140001100 <__tmainCRTStartup+0xf0>
+   140001049:	b9 e8 03 00 00       	mov    $0x3e8,%ecx
+   14000104e:	ff d7                	call   *%rdi
+   140001050:	31 c0                	xor    %eax,%eax
+   140001052:	f0 48 0f b1 33       	lock cmpxchg %rsi,(%rbx)
+   140001057:	75 e7                	jne    140001040 <__tmainCRTStartup+0x30>
+   140001059:	45 31 f6             	xor    %r14d,%r14d
+   14000105c:	48 8b 2d dd 33 00 00 	mov    0x33dd(%rip),%rbp        # 140004440 <.refptr.__native_startup_state>
+   140001063:	8b 45 00             	mov    0x0(%rbp),%eax
+   140001066:	83 f8 01             	cmp    $0x1,%eax
+   140001069:	0f 84 59 03 00 00    	je     1400013c8 <__tmainCRTStartup+0x3b8>
+   14000106f:	8b 45 00             	mov    0x0(%rbp),%eax
+   140001072:	85 c0                	test   %eax,%eax
+   140001074:	0f 84 96 00 00 00    	je     140001110 <__tmainCRTStartup+0x100>
+   14000107a:	c7 05 80 5f 00 00 01 	movl   $0x1,0x5f80(%rip)        # 140007004 <has_cctor>
+   140001081:	00 00 00 
+   140001084:	45 85 f6             	test   %r14d,%r14d
+   140001087:	0f 84 9b 02 00 00    	je     140001328 <__tmainCRTStartup+0x318>
+   14000108d:	48 8b 05 fc 32 00 00 	mov    0x32fc(%rip),%rax        # 140004390 <.refptr.__dyn_tls_init_callback>
+   140001094:	48 8b 00             	mov    (%rax),%rax
+   140001097:	48 85 c0             	test   %rax,%rax
+   14000109a:	74 0c                	je     1400010a8 <__tmainCRTStartup+0x98>
+   14000109c:	45 31 c0             	xor    %r8d,%r8d
+   14000109f:	ba 02 00 00 00       	mov    $0x2,%edx
+   1400010a4:	31 c9                	xor    %ecx,%ecx
+   1400010a6:	ff d0                	call   *%rax
+   1400010a8:	e8 13 15 00 00       	call   1400025c0 <__p___initenv>
+   1400010ad:	4c 8b 05 5c 5f 00 00 	mov    0x5f5c(%rip),%r8        # 140007010 <envp>
+   1400010b4:	8b 0d 66 5f 00 00    	mov    0x5f66(%rip),%ecx        # 140007020 <argc>
+   1400010ba:	4c 89 00             	mov    %r8,(%rax)
+   1400010bd:	48 8b 15 54 5f 00 00 	mov    0x5f54(%rip),%rdx        # 140007018 <argv>
+   1400010c4:	e8 3f 1f 00 00       	call   140003008 <main>
+   1400010c9:	8b 0d 39 5f 00 00    	mov    0x5f39(%rip),%ecx        # 140007008 <managedapp>
+   1400010cf:	85 c9                	test   %ecx,%ecx
+   1400010d1:	0f 84 fb 02 00 00    	je     1400013d2 <__tmainCRTStartup+0x3c2>
+   1400010d7:	8b 15 27 5f 00 00    	mov    0x5f27(%rip),%edx        # 140007004 <has_cctor>
+   1400010dd:	85 d2                	test   %edx,%edx
+   1400010df:	0f 84 2b 02 00 00    	je     140001310 <__tmainCRTStartup+0x300>
+   1400010e5:	48 83 c4 58          	add    $0x58,%rsp
+   1400010e9:	5b                   	pop    %rbx
+   1400010ea:	5e                   	pop    %rsi
+   1400010eb:	5f                   	pop    %rdi
+   1400010ec:	5d                   	pop    %rbp
+   1400010ed:	41 5c                	pop    %r12
+   1400010ef:	41 5d                	pop    %r13
+   1400010f1:	41 5e                	pop    %r14
+   1400010f3:	41 5f                	pop    %r15
+   1400010f5:	c3                   	ret
+   1400010f6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   1400010fd:	00 00 00 
+   140001100:	41 be 01 00 00 00    	mov    $0x1,%r14d
+   140001106:	e9 51 ff ff ff       	jmp    14000105c <__tmainCRTStartup+0x4c>
+   14000110b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   140001110:	c7 45 00 01 00 00 00 	movl   $0x1,0x0(%rbp)
+   140001117:	e8 b4 07 00 00       	call   1400018d0 <_pei386_runtime_relocator>
+   14000111c:	48 8d 0d 8d 0b 00 00 	lea    0xb8d(%rip),%rcx        # 140001cb0 <_gnu_exception_handler>
+   140001123:	ff 15 57 70 00 00    	call   *0x7057(%rip)        # 140008180 <__imp_SetUnhandledExceptionFilter>
+   140001129:	48 8b 15 f0 32 00 00 	mov    0x32f0(%rip),%rdx        # 140004420 <.refptr.__mingw_oldexcpt_handler>
+   140001130:	48 8d 0d c9 fe ff ff 	lea    -0x137(%rip),%rcx        # 140001000 <__mingw_invalidParameterHandler>
+   140001137:	48 89 02             	mov    %rax,(%rdx)
+   14000113a:	e8 a1 14 00 00       	call   1400025e0 <_set_invalid_parameter_handler>
+   14000113f:	e8 dc 0f 00 00       	call   140002120 <_fpreset>
+   140001144:	48 8b 05 a5 32 00 00 	mov    0x32a5(%rip),%rax        # 1400043f0 <.refptr.__mingw_initltsdrot_force>
+   14000114b:	31 c9                	xor    %ecx,%ecx
+   14000114d:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+   140001153:	48 8b 05 a6 32 00 00 	mov    0x32a6(%rip),%rax        # 140004400 <.refptr.__mingw_initltsdyn_force>
+   14000115a:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+   140001160:	48 8b 05 a9 32 00 00 	mov    0x32a9(%rip),%rax        # 140004410 <.refptr.__mingw_initltssuo_force>
+   140001167:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+   14000116d:	48 8b 05 ec 31 00 00 	mov    0x31ec(%rip),%rax        # 140004360 <.refptr.__ImageBase>
+   140001174:	66 81 38 4d 5a       	cmpw   $0x5a4d,(%rax)
+   140001179:	75 45                	jne    1400011c0 <__tmainCRTStartup+0x1b0>
+   14000117b:	48 63 50 3c          	movslq 0x3c(%rax),%rdx
+   14000117f:	48 01 d0             	add    %rdx,%rax
+   140001182:	81 38 50 45 00 00    	cmpl   $0x4550,(%rax)
+   140001188:	75 36                	jne    1400011c0 <__tmainCRTStartup+0x1b0>
+   14000118a:	0f b7 50 18          	movzwl 0x18(%rax),%edx
+   14000118e:	66 81 fa 0b 01       	cmp    $0x10b,%dx
+   140001193:	0f 84 11 02 00 00    	je     1400013aa <__tmainCRTStartup+0x39a>
+   140001199:	66 81 fa 0b 02       	cmp    $0x20b,%dx
+   14000119e:	75 20                	jne    1400011c0 <__tmainCRTStartup+0x1b0>
+   1400011a0:	83 b8 84 00 00 00 0e 	cmpl   $0xe,0x84(%rax)
+   1400011a7:	76 17                	jbe    1400011c0 <__tmainCRTStartup+0x1b0>
+   1400011a9:	44 8b 88 f8 00 00 00 	mov    0xf8(%rax),%r9d
+   1400011b0:	31 c9                	xor    %ecx,%ecx
+   1400011b2:	45 85 c9             	test   %r9d,%r9d
+   1400011b5:	0f 95 c1             	setne  %cl
+   1400011b8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   1400011bf:	00 
+   1400011c0:	48 8b 05 19 32 00 00 	mov    0x3219(%rip),%rax        # 1400043e0 <.refptr.__mingw_app_type>
+   1400011c7:	89 0d 3b 5e 00 00    	mov    %ecx,0x5e3b(%rip)        # 140007008 <managedapp>
+   1400011cd:	44 8b 00             	mov    (%rax),%r8d
+   1400011d0:	45 85 c0             	test   %r8d,%r8d
+   1400011d3:	0f 85 5f 01 00 00    	jne    140001338 <__tmainCRTStartup+0x328>
+   1400011d9:	b9 01 00 00 00       	mov    $0x1,%ecx
+   1400011de:	e8 65 14 00 00       	call   140002648 <__set_app_type>
+   1400011e3:	e8 b8 13 00 00       	call   1400025a0 <__p__fmode>
+   1400011e8:	48 8b 15 c1 32 00 00 	mov    0x32c1(%rip),%rdx        # 1400044b0 <.refptr._fmode>
+   1400011ef:	8b 12                	mov    (%rdx),%edx
+   1400011f1:	89 10                	mov    %edx,(%rax)
+   1400011f3:	e8 b8 13 00 00       	call   1400025b0 <__p__commode>
+   1400011f8:	48 8b 15 91 32 00 00 	mov    0x3291(%rip),%rdx        # 140004490 <.refptr._commode>
+   1400011ff:	8b 12                	mov    (%rdx),%edx
+   140001201:	89 10                	mov    %edx,(%rax)
+   140001203:	e8 38 03 00 00       	call   140001540 <_setargv>
+   140001208:	85 c0                	test   %eax,%eax
+   14000120a:	0f 88 f1 00 00 00    	js     140001301 <__tmainCRTStartup+0x2f1>
+   140001210:	48 8b 05 29 31 00 00 	mov    0x3129(%rip),%rax        # 140004340 <.refptr._MINGW_INSTALL_DEBUG_MATHERR>
+   140001217:	83 38 01             	cmpl   $0x1,(%rax)
+   14000121a:	0f 84 79 01 00 00    	je     140001399 <__tmainCRTStartup+0x389>
+   140001220:	48 8b 05 79 31 00 00 	mov    0x3179(%rip),%rax        # 1400043a0 <.refptr.__globallocalestatus>
+   140001227:	83 38 ff             	cmpl   $0xffffffff,(%rax)
+   14000122a:	0f 84 5a 01 00 00    	je     14000138a <__tmainCRTStartup+0x37a>
+   140001230:	48 8b 15 49 32 00 00 	mov    0x3249(%rip),%rdx        # 140004480 <.refptr.__xi_z>
+   140001237:	48 8b 0d 32 32 00 00 	mov    0x3232(%rip),%rcx        # 140004470 <.refptr.__xi_a>
+   14000123e:	e8 1d 13 00 00       	call   140002560 <_initterm_e>
+   140001243:	85 c0                	test   %eax,%eax
+   140001245:	0f 85 35 01 00 00    	jne    140001380 <__tmainCRTStartup+0x370>
+   14000124b:	48 8b 05 8e 32 00 00 	mov    0x328e(%rip),%rax        # 1400044e0 <.refptr._newmode>
+   140001252:	4c 8d 05 b7 5d 00 00 	lea    0x5db7(%rip),%r8        # 140007010 <envp>
+   140001259:	48 8d 15 b8 5d 00 00 	lea    0x5db8(%rip),%rdx        # 140007018 <argv>
+   140001260:	48 8d 0d b9 5d 00 00 	lea    0x5db9(%rip),%rcx        # 140007020 <argc>
+   140001267:	8b 00                	mov    (%rax),%eax
+   140001269:	89 44 24 4c          	mov    %eax,0x4c(%rsp)
+   14000126d:	48 8b 05 2c 32 00 00 	mov    0x322c(%rip),%rax        # 1400044a0 <.refptr._dowildcard>
+   140001274:	44 8b 08             	mov    (%rax),%r9d
+   140001277:	48 8d 44 24 4c       	lea    0x4c(%rsp),%rax
+   14000127c:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+   140001281:	e8 b2 13 00 00       	call   140002638 <__getmainargs>
+   140001286:	85 c0                	test   %eax,%eax
+   140001288:	78 77                	js     140001301 <__tmainCRTStartup+0x2f1>
+   14000128a:	4c 63 25 8f 5d 00 00 	movslq 0x5d8f(%rip),%r12        # 140007020 <argc>
+   140001291:	41 8d 4c 24 01       	lea    0x1(%r12),%ecx
+   140001296:	48 63 c9             	movslq %ecx,%rcx
+   140001299:	48 c1 e1 03          	shl    $0x3,%rcx
+   14000129d:	e8 fe 13 00 00       	call   1400026a0 <malloc>
+   1400012a2:	49 89 c5             	mov    %rax,%r13
+   1400012a5:	48 85 c0             	test   %rax,%rax
+   1400012a8:	74 57                	je     140001301 <__tmainCRTStartup+0x2f1>
+   1400012aa:	45 85 e4             	test   %r12d,%r12d
+   1400012ad:	0f 8e 99 00 00 00    	jle    14000134c <__tmainCRTStartup+0x33c>
+   1400012b3:	4c 8b 3d 5e 5d 00 00 	mov    0x5d5e(%rip),%r15        # 140007018 <argv>
+   1400012ba:	be 01 00 00 00       	mov    $0x1,%esi
+   1400012bf:	eb 20                	jmp    1400012e1 <__tmainCRTStartup+0x2d1>
+   1400012c1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   1400012c8:	49 8b 54 f7 f8       	mov    -0x8(%r15,%rsi,8),%rdx
+   1400012cd:	49 89 f8             	mov    %rdi,%r8
+   1400012d0:	48 89 c1             	mov    %rax,%rcx
+   1400012d3:	e8 d0 13 00 00       	call   1400026a8 <memcpy>
+   1400012d8:	49 39 f4             	cmp    %rsi,%r12
+   1400012db:	74 6a                	je     140001347 <__tmainCRTStartup+0x337>
+   1400012dd:	48 83 c6 01          	add    $0x1,%rsi
+   1400012e1:	49 8b 4c f7 f8       	mov    -0x8(%r15,%rsi,8),%rcx
+   1400012e6:	e8 cd 13 00 00       	call   1400026b8 <strlen>
+   1400012eb:	48 8d 78 01          	lea    0x1(%rax),%rdi
+   1400012ef:	48 89 f9             	mov    %rdi,%rcx
+   1400012f2:	e8 a9 13 00 00       	call   1400026a0 <malloc>
+   1400012f7:	49 89 44 f5 f8       	mov    %rax,-0x8(%r13,%rsi,8)
+   1400012fc:	48 85 c0             	test   %rax,%rax
+   1400012ff:	75 c7                	jne    1400012c8 <__tmainCRTStartup+0x2b8>
+   140001301:	b9 08 00 00 00       	mov    $0x8,%ecx
+   140001306:	e8 4d 13 00 00       	call   140002658 <_amsg_exit>
+   14000130b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   140001310:	89 44 24 3c          	mov    %eax,0x3c(%rsp)
+   140001314:	e8 47 13 00 00       	call   140002660 <_cexit>
+   140001319:	8b 44 24 3c          	mov    0x3c(%rsp),%eax
+   14000131d:	e9 c3 fd ff ff       	jmp    1400010e5 <__tmainCRTStartup+0xd5>
+   140001322:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   140001328:	31 c0                	xor    %eax,%eax
+   14000132a:	48 87 03             	xchg   %rax,(%rbx)
+   14000132d:	e9 5b fd ff ff       	jmp    14000108d <__tmainCRTStartup+0x7d>
+   140001332:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   140001338:	b9 02 00 00 00       	mov    $0x2,%ecx
+   14000133d:	e8 06 13 00 00       	call   140002648 <__set_app_type>
+   140001342:	e9 9c fe ff ff       	jmp    1400011e3 <__tmainCRTStartup+0x1d3>
+   140001347:	4b 8d 44 e5 00       	lea    0x0(%r13,%r12,8),%rax
+   14000134c:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+   140001353:	48 8b 15 06 31 00 00 	mov    0x3106(%rip),%rdx        # 140004460 <.refptr.__xc_z>
+   14000135a:	48 8b 0d ef 30 00 00 	mov    0x30ef(%rip),%rcx        # 140004450 <.refptr.__xc_a>
+   140001361:	4c 89 2d b0 5c 00 00 	mov    %r13,0x5cb0(%rip)        # 140007018 <argv>
+   140001368:	e8 fb 12 00 00       	call   140002668 <_initterm>
+   14000136d:	e8 ae 01 00 00       	call   140001520 <__main>
+   140001372:	c7 45 00 02 00 00 00 	movl   $0x2,0x0(%rbp)
+   140001379:	e9 06 fd ff ff       	jmp    140001084 <__tmainCRTStartup+0x74>
+   14000137e:	66 90                	xchg   %ax,%ax
+   140001380:	b8 ff 00 00 00       	mov    $0xff,%eax
+   140001385:	e9 5b fd ff ff       	jmp    1400010e5 <__tmainCRTStartup+0xd5>
+   14000138a:	b9 ff ff ff ff       	mov    $0xffffffff,%ecx
+   14000138f:	e8 5c 12 00 00       	call   1400025f0 <_configthreadlocale>
+   140001394:	e9 97 fe ff ff       	jmp    140001230 <__tmainCRTStartup+0x220>
+   140001399:	48 8d 0d 60 02 00 00 	lea    0x260(%rip),%rcx        # 140001600 <_matherr>
+   1400013a0:	e8 fb 08 00 00       	call   140001ca0 <__mingw_setusermatherr>
+   1400013a5:	e9 76 fe ff ff       	jmp    140001220 <__tmainCRTStartup+0x210>
+   1400013aa:	83 78 74 0e          	cmpl   $0xe,0x74(%rax)
+   1400013ae:	0f 86 0c fe ff ff    	jbe    1400011c0 <__tmainCRTStartup+0x1b0>
+   1400013b4:	44 8b 90 e8 00 00 00 	mov    0xe8(%rax),%r10d
+   1400013bb:	31 c9                	xor    %ecx,%ecx
+   1400013bd:	45 85 d2             	test   %r10d,%r10d
+   1400013c0:	0f 95 c1             	setne  %cl
+   1400013c3:	e9 f8 fd ff ff       	jmp    1400011c0 <__tmainCRTStartup+0x1b0>
+   1400013c8:	b9 1f 00 00 00       	mov    $0x1f,%ecx
+   1400013cd:	e8 86 12 00 00       	call   140002658 <_amsg_exit>
+   1400013d2:	89 c1                	mov    %eax,%ecx
+   1400013d4:	e8 af 12 00 00       	call   140002688 <exit>
+   1400013d9:	90                   	nop
+   1400013da:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000001400013e0 <WinMainCRTStartup>:
+   1400013e0:	48 83 ec 28          	sub    $0x28,%rsp
+
+00000001400013e4 <.l_startw>:
+   1400013e4:	48 8b 05 f5 2f 00 00 	mov    0x2ff5(%rip),%rax        # 1400043e0 <.refptr.__mingw_app_type>
+   1400013eb:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+   1400013f1:	e8 1a fc ff ff       	call   140001010 <__tmainCRTStartup>
+   1400013f6:	90                   	nop
+
+00000001400013f7 <.l_endw>:
+   1400013f7:	90                   	nop
+   1400013f8:	48 83 c4 28          	add    $0x28,%rsp
+   1400013fc:	c3                   	ret
+   1400013fd:	0f 1f 00             	nopl   (%rax)
+
+0000000140001400 <mainCRTStartup>:
+   140001400:	48 83 ec 28          	sub    $0x28,%rsp
+
+0000000140001404 <.l_start>:
+   140001404:	48 8b 05 d5 2f 00 00 	mov    0x2fd5(%rip),%rax        # 1400043e0 <.refptr.__mingw_app_type>
+   14000140b:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+   140001411:	e8 fa fb ff ff       	call   140001010 <__tmainCRTStartup>
+   140001416:	90                   	nop
+
+0000000140001417 <.l_end>:
+   140001417:	90                   	nop
+   140001418:	48 83 c4 28          	add    $0x28,%rsp
+   14000141c:	c3                   	ret
+   14000141d:	0f 1f 00             	nopl   (%rax)
+
+0000000140001420 <atexit>:
+   140001420:	e9 53 12 00 00       	jmp    140002678 <_crt_atexit>
+   140001425:	90                   	nop
+   140001426:	90                   	nop
+   140001427:	90                   	nop
+   140001428:	90                   	nop
+   140001429:	90                   	nop
+   14000142a:	90                   	nop
+   14000142b:	90                   	nop
+   14000142c:	90                   	nop
+   14000142d:	90                   	nop
+   14000142e:	90                   	nop
+   14000142f:	90                   	nop
+
+0000000140001430 <__gcc_register_frame>:
+   140001430:	48 8d 0d 09 00 00 00 	lea    0x9(%rip),%rcx        # 140001440 <__gcc_deregister_frame>
+   140001437:	e9 e4 ff ff ff       	jmp    140001420 <atexit>
+   14000143c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000140001440 <__gcc_deregister_frame>:
+   140001440:	c3                   	ret
+   140001441:	90                   	nop
+   140001442:	90                   	nop
+   140001443:	90                   	nop
+   140001444:	90                   	nop
+   140001445:	90                   	nop
+   140001446:	90                   	nop
+   140001447:	90                   	nop
+   140001448:	90                   	nop
+   140001449:	90                   	nop
+   14000144a:	90                   	nop
+   14000144b:	90                   	nop
+   14000144c:	90                   	nop
+   14000144d:	90                   	nop
+   14000144e:	90                   	nop
+   14000144f:	90                   	nop
+
+0000000140001450 <__do_global_dtors>:
+   140001450:	48 83 ec 28          	sub    $0x28,%rsp
+   140001454:	48 8b 05 d5 1b 00 00 	mov    0x1bd5(%rip),%rax        # 140003030 <p.0>
+   14000145b:	48 8b 00             	mov    (%rax),%rax
+   14000145e:	48 85 c0             	test   %rax,%rax
+   140001461:	74 2a                	je     14000148d <__do_global_dtors+0x3d>
+   140001463:	66 90                	xchg   %ax,%ax
+   140001465:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000146c:	00 00 00 00 
+   140001470:	ff d0                	call   *%rax
+   140001472:	48 8b 05 b7 1b 00 00 	mov    0x1bb7(%rip),%rax        # 140003030 <p.0>
+   140001479:	48 8d 50 08          	lea    0x8(%rax),%rdx
+   14000147d:	48 8b 40 08          	mov    0x8(%rax),%rax
+   140001481:	48 89 15 a8 1b 00 00 	mov    %rdx,0x1ba8(%rip)        # 140003030 <p.0>
+   140001488:	48 85 c0             	test   %rax,%rax
+   14000148b:	75 e3                	jne    140001470 <__do_global_dtors+0x20>
+   14000148d:	48 83 c4 28          	add    $0x28,%rsp
+   140001491:	c3                   	ret
+   140001492:	0f 1f 00             	nopl   (%rax)
+   140001495:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000149c:	00 00 00 00 
+
+00000001400014a0 <__do_global_ctors>:
+   1400014a0:	56                   	push   %rsi
+   1400014a1:	53                   	push   %rbx
+   1400014a2:	48 83 ec 28          	sub    $0x28,%rsp
+   1400014a6:	48 8b 15 a3 2e 00 00 	mov    0x2ea3(%rip),%rdx        # 140004350 <.refptr.__CTOR_LIST__>
+   1400014ad:	48 8b 02             	mov    (%rdx),%rax
+   1400014b0:	89 c1                	mov    %eax,%ecx
+   1400014b2:	83 f8 ff             	cmp    $0xffffffff,%eax
+   1400014b5:	74 39                	je     1400014f0 <__do_global_ctors+0x50>
+   1400014b7:	85 c9                	test   %ecx,%ecx
+   1400014b9:	74 20                	je     1400014db <__do_global_ctors+0x3b>
+   1400014bb:	89 c8                	mov    %ecx,%eax
+   1400014bd:	83 e9 01             	sub    $0x1,%ecx
+   1400014c0:	48 8d 1c c2          	lea    (%rdx,%rax,8),%rbx
+   1400014c4:	48 29 c8             	sub    %rcx,%rax
+   1400014c7:	48 8d 74 c2 f8       	lea    -0x8(%rdx,%rax,8),%rsi
+   1400014cc:	0f 1f 40 00          	nopl   0x0(%rax)
+   1400014d0:	ff 13                	call   *(%rbx)
+   1400014d2:	48 83 eb 08          	sub    $0x8,%rbx
+   1400014d6:	48 39 f3             	cmp    %rsi,%rbx
+   1400014d9:	75 f5                	jne    1400014d0 <__do_global_ctors+0x30>
+   1400014db:	48 8d 0d 6e ff ff ff 	lea    -0x92(%rip),%rcx        # 140001450 <__do_global_dtors>
+   1400014e2:	48 83 c4 28          	add    $0x28,%rsp
+   1400014e6:	5b                   	pop    %rbx
+   1400014e7:	5e                   	pop    %rsi
+   1400014e8:	e9 33 ff ff ff       	jmp    140001420 <atexit>
+   1400014ed:	0f 1f 00             	nopl   (%rax)
+   1400014f0:	31 c0                	xor    %eax,%eax
+   1400014f2:	0f 1f 00             	nopl   (%rax)
+   1400014f5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   1400014fc:	00 00 00 00 
+   140001500:	44 8d 40 01          	lea    0x1(%rax),%r8d
+   140001504:	89 c1                	mov    %eax,%ecx
+   140001506:	4c 89 c0             	mov    %r8,%rax
+   140001509:	4a 83 3c c2 00       	cmpq   $0x0,(%rdx,%r8,8)
+   14000150e:	75 f0                	jne    140001500 <__do_global_ctors+0x60>
+   140001510:	eb a5                	jmp    1400014b7 <__do_global_ctors+0x17>
+   140001512:	0f 1f 00             	nopl   (%rax)
+   140001515:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000151c:	00 00 00 00 
+
+0000000140001520 <__main>:
+   140001520:	8b 05 0a 5b 00 00    	mov    0x5b0a(%rip),%eax        # 140007030 <initialized>
+   140001526:	85 c0                	test   %eax,%eax
+   140001528:	74 06                	je     140001530 <__main+0x10>
+   14000152a:	c3                   	ret
+   14000152b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   140001530:	c7 05 f6 5a 00 00 01 	movl   $0x1,0x5af6(%rip)        # 140007030 <initialized>
+   140001537:	00 00 00 
+   14000153a:	e9 61 ff ff ff       	jmp    1400014a0 <__do_global_ctors>
+   14000153f:	90                   	nop
+
+0000000140001540 <_setargv>:
+   140001540:	31 c0                	xor    %eax,%eax
+   140001542:	c3                   	ret
+   140001543:	90                   	nop
+   140001544:	90                   	nop
+   140001545:	90                   	nop
+   140001546:	90                   	nop
+   140001547:	90                   	nop
+   140001548:	90                   	nop
+   140001549:	90                   	nop
+   14000154a:	90                   	nop
+   14000154b:	90                   	nop
+   14000154c:	90                   	nop
+   14000154d:	90                   	nop
+   14000154e:	90                   	nop
+   14000154f:	90                   	nop
+
+0000000140001550 <__dyn_tls_dtor>:
+   140001550:	83 fa 03             	cmp    $0x3,%edx
+   140001553:	74 0b                	je     140001560 <__dyn_tls_dtor+0x10>
+   140001555:	85 d2                	test   %edx,%edx
+   140001557:	74 07                	je     140001560 <__dyn_tls_dtor+0x10>
+   140001559:	c3                   	ret
+   14000155a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   140001560:	e9 ab 0a 00 00       	jmp    140002010 <__mingw_TLScallback>
+   140001565:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000156c:	00 00 00 00 
+
+0000000140001570 <__dyn_tls_init>:
+   140001570:	56                   	push   %rsi
+   140001571:	53                   	push   %rbx
+   140001572:	48 83 ec 28          	sub    $0x28,%rsp
+   140001576:	48 8b 05 b3 2d 00 00 	mov    0x2db3(%rip),%rax        # 140004330 <.refptr._CRT_MT>
+   14000157d:	83 38 02             	cmpl   $0x2,(%rax)
+   140001580:	74 06                	je     140001588 <__dyn_tls_init+0x18>
+   140001582:	c7 00 02 00 00 00    	movl   $0x2,(%rax)
+   140001588:	83 fa 02             	cmp    $0x2,%edx
+   14000158b:	74 13                	je     1400015a0 <__dyn_tls_init+0x30>
+   14000158d:	83 fa 01             	cmp    $0x1,%edx
+   140001590:	74 4e                	je     1400015e0 <__dyn_tls_init+0x70>
+   140001592:	48 83 c4 28          	add    $0x28,%rsp
+   140001596:	5b                   	pop    %rbx
+   140001597:	5e                   	pop    %rsi
+   140001598:	c3                   	ret
+   140001599:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   1400015a0:	48 8d 1d b9 35 00 00 	lea    0x35b9(%rip),%rbx        # 140004b60 <__xd_z>
+   1400015a7:	48 8d 35 b2 35 00 00 	lea    0x35b2(%rip),%rsi        # 140004b60 <__xd_z>
+   1400015ae:	48 39 f3             	cmp    %rsi,%rbx
+   1400015b1:	74 df                	je     140001592 <__dyn_tls_init+0x22>
+   1400015b3:	66 90                	xchg   %ax,%ax
+   1400015b5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   1400015bc:	00 00 00 00 
+   1400015c0:	48 8b 03             	mov    (%rbx),%rax
+   1400015c3:	48 85 c0             	test   %rax,%rax
+   1400015c6:	74 02                	je     1400015ca <__dyn_tls_init+0x5a>
+   1400015c8:	ff d0                	call   *%rax
+   1400015ca:	48 83 c3 08          	add    $0x8,%rbx
+   1400015ce:	48 39 f3             	cmp    %rsi,%rbx
+   1400015d1:	75 ed                	jne    1400015c0 <__dyn_tls_init+0x50>
+   1400015d3:	48 83 c4 28          	add    $0x28,%rsp
+   1400015d7:	5b                   	pop    %rbx
+   1400015d8:	5e                   	pop    %rsi
+   1400015d9:	c3                   	ret
+   1400015da:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   1400015e0:	48 83 c4 28          	add    $0x28,%rsp
+   1400015e4:	5b                   	pop    %rbx
+   1400015e5:	5e                   	pop    %rsi
+   1400015e6:	e9 25 0a 00 00       	jmp    140002010 <__mingw_TLScallback>
+   1400015eb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+00000001400015f0 <__tlregdtor>:
+   1400015f0:	31 c0                	xor    %eax,%eax
+   1400015f2:	c3                   	ret
+   1400015f3:	90                   	nop
+   1400015f4:	90                   	nop
+   1400015f5:	90                   	nop
+   1400015f6:	90                   	nop
+   1400015f7:	90                   	nop
+   1400015f8:	90                   	nop
+   1400015f9:	90                   	nop
+   1400015fa:	90                   	nop
+   1400015fb:	90                   	nop
+   1400015fc:	90                   	nop
+   1400015fd:	90                   	nop
+   1400015fe:	90                   	nop
+   1400015ff:	90                   	nop
+
+0000000140001600 <_matherr>:
+   140001600:	56                   	push   %rsi
+   140001601:	53                   	push   %rbx
+   140001602:	48 83 ec 78          	sub    $0x78,%rsp
+   140001606:	0f 11 74 24 40       	movups %xmm6,0x40(%rsp)
+   14000160b:	0f 11 7c 24 50       	movups %xmm7,0x50(%rsp)
+   140001610:	44 0f 11 44 24 60    	movups %xmm8,0x60(%rsp)
+   140001616:	83 39 06             	cmpl   $0x6,(%rcx)
+   140001619:	0f 87 cd 00 00 00    	ja     1400016ec <_matherr+0xec>
+   14000161f:	8b 01                	mov    (%rcx),%eax
+   140001621:	48 8d 15 5c 2b 00 00 	lea    0x2b5c(%rip),%rdx        # 140004184 <.rdata+0x124>
+   140001628:	48 63 04 82          	movslq (%rdx,%rax,4),%rax
+   14000162c:	48 01 d0             	add    %rdx,%rax
+   14000162f:	ff e0                	jmp    *%rax
+   140001631:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   140001638:	48 8d 1d 40 2a 00 00 	lea    0x2a40(%rip),%rbx        # 14000407f <.rdata+0x1f>
+   14000163f:	f2 44 0f 10 41 20    	movsd  0x20(%rcx),%xmm8
+   140001645:	f2 0f 10 79 18       	movsd  0x18(%rcx),%xmm7
+   14000164a:	f2 0f 10 71 10       	movsd  0x10(%rcx),%xmm6
+   14000164f:	48 8b 71 08          	mov    0x8(%rcx),%rsi
+   140001653:	b9 02 00 00 00       	mov    $0x2,%ecx
+   140001658:	e8 b3 0f 00 00       	call   140002610 <__acrt_iob_func>
+   14000165d:	f2 44 0f 11 44 24 30 	movsd  %xmm8,0x30(%rsp)
+   140001664:	49 89 d8             	mov    %rbx,%r8
+   140001667:	48 8d 15 ea 2a 00 00 	lea    0x2aea(%rip),%rdx        # 140004158 <.rdata+0xf8>
+   14000166e:	f2 0f 11 7c 24 28    	movsd  %xmm7,0x28(%rsp)
+   140001674:	49 89 f1             	mov    %rsi,%r9
+   140001677:	48 89 c1             	mov    %rax,%rcx
+   14000167a:	f2 0f 11 74 24 20    	movsd  %xmm6,0x20(%rsp)
+   140001680:	e8 0b 10 00 00       	call   140002690 <fprintf>
+   140001685:	90                   	nop
+   140001686:	0f 10 74 24 40       	movups 0x40(%rsp),%xmm6
+   14000168b:	0f 10 7c 24 50       	movups 0x50(%rsp),%xmm7
+   140001690:	31 c0                	xor    %eax,%eax
+   140001692:	44 0f 10 44 24 60    	movups 0x60(%rsp),%xmm8
+   140001698:	48 83 c4 78          	add    $0x78,%rsp
+   14000169c:	5b                   	pop    %rbx
+   14000169d:	5e                   	pop    %rsi
+   14000169e:	c3                   	ret
+   14000169f:	90                   	nop
+   1400016a0:	48 8d 1d b9 29 00 00 	lea    0x29b9(%rip),%rbx        # 140004060 <.rdata>
+   1400016a7:	eb 96                	jmp    14000163f <_matherr+0x3f>
+   1400016a9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   1400016b0:	48 8d 1d 09 2a 00 00 	lea    0x2a09(%rip),%rbx        # 1400040c0 <.rdata+0x60>
+   1400016b7:	eb 86                	jmp    14000163f <_matherr+0x3f>
+   1400016b9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   1400016c0:	48 8d 1d d9 29 00 00 	lea    0x29d9(%rip),%rbx        # 1400040a0 <.rdata+0x40>
+   1400016c7:	e9 73 ff ff ff       	jmp    14000163f <_matherr+0x3f>
+   1400016cc:	0f 1f 40 00          	nopl   0x0(%rax)
+   1400016d0:	48 8d 1d 39 2a 00 00 	lea    0x2a39(%rip),%rbx        # 140004110 <.rdata+0xb0>
+   1400016d7:	e9 63 ff ff ff       	jmp    14000163f <_matherr+0x3f>
+   1400016dc:	0f 1f 40 00          	nopl   0x0(%rax)
+   1400016e0:	48 8d 1d 01 2a 00 00 	lea    0x2a01(%rip),%rbx        # 1400040e8 <.rdata+0x88>
+   1400016e7:	e9 53 ff ff ff       	jmp    14000163f <_matherr+0x3f>
+   1400016ec:	48 8d 1d 53 2a 00 00 	lea    0x2a53(%rip),%rbx        # 140004146 <.rdata+0xe6>
+   1400016f3:	e9 47 ff ff ff       	jmp    14000163f <_matherr+0x3f>
+   1400016f8:	90                   	nop
+   1400016f9:	90                   	nop
+   1400016fa:	90                   	nop
+   1400016fb:	90                   	nop
+   1400016fc:	90                   	nop
+   1400016fd:	90                   	nop
+   1400016fe:	90                   	nop
+   1400016ff:	90                   	nop
+
+0000000140001700 <__report_error>:
+   140001700:	56                   	push   %rsi
+   140001701:	53                   	push   %rbx
+   140001702:	48 83 ec 38          	sub    $0x38,%rsp
+   140001706:	48 89 cb             	mov    %rcx,%rbx
+   140001709:	48 8d 44 24 58       	lea    0x58(%rsp),%rax
+   14000170e:	b9 02 00 00 00       	mov    $0x2,%ecx
+   140001713:	4c 89 44 24 60       	mov    %r8,0x60(%rsp)
+   140001718:	4c 89 4c 24 68       	mov    %r9,0x68(%rsp)
+   14000171d:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+   140001722:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+   140001727:	e8 e4 0e 00 00       	call   140002610 <__acrt_iob_func>
+   14000172c:	48 8d 15 6d 2a 00 00 	lea    0x2a6d(%rip),%rdx        # 1400041a0 <.rdata>
+   140001733:	48 89 c1             	mov    %rax,%rcx
+   140001736:	e8 55 0f 00 00       	call   140002690 <fprintf>
+   14000173b:	48 8b 74 24 28       	mov    0x28(%rsp),%rsi
+   140001740:	b9 02 00 00 00       	mov    $0x2,%ecx
+   140001745:	e8 c6 0e 00 00       	call   140002610 <__acrt_iob_func>
+   14000174a:	48 89 da             	mov    %rbx,%rdx
+   14000174d:	49 89 f0             	mov    %rsi,%r8
+   140001750:	48 89 c1             	mov    %rax,%rcx
+   140001753:	e8 70 0f 00 00       	call   1400026c8 <vfprintf>
+   140001758:	e8 13 0f 00 00       	call   140002670 <abort>
+   14000175d:	90                   	nop
+   14000175e:	66 90                	xchg   %ax,%ax
+
+0000000140001760 <mark_section_writable>:
+   140001760:	57                   	push   %rdi
+   140001761:	56                   	push   %rsi
+   140001762:	53                   	push   %rbx
+   140001763:	48 83 ec 50          	sub    $0x50,%rsp
+   140001767:	48 63 35 36 59 00 00 	movslq 0x5936(%rip),%rsi        # 1400070a4 <maxSections>
+   14000176e:	48 89 cb             	mov    %rcx,%rbx
+   140001771:	85 f6                	test   %esi,%esi
+   140001773:	0f 8e 17 01 00 00    	jle    140001890 <mark_section_writable+0x130>
+   140001779:	48 8b 05 28 59 00 00 	mov    0x5928(%rip),%rax        # 1400070a8 <the_secs>
+   140001780:	45 31 c9             	xor    %r9d,%r9d
+   140001783:	48 83 c0 18          	add    $0x18,%rax
+   140001787:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   14000178e:	00 00 
+   140001790:	4c 8b 00             	mov    (%rax),%r8
+   140001793:	4c 39 c3             	cmp    %r8,%rbx
+   140001796:	72 13                	jb     1400017ab <mark_section_writable+0x4b>
+   140001798:	48 8b 50 08          	mov    0x8(%rax),%rdx
+   14000179c:	8b 52 08             	mov    0x8(%rdx),%edx
+   14000179f:	49 01 d0             	add    %rdx,%r8
+   1400017a2:	4c 39 c3             	cmp    %r8,%rbx
+   1400017a5:	0f 82 8a 00 00 00    	jb     140001835 <mark_section_writable+0xd5>
+   1400017ab:	41 83 c1 01          	add    $0x1,%r9d
+   1400017af:	48 83 c0 28          	add    $0x28,%rax
+   1400017b3:	41 39 f1             	cmp    %esi,%r9d
+   1400017b6:	75 d8                	jne    140001790 <mark_section_writable+0x30>
+   1400017b8:	48 89 d9             	mov    %rbx,%rcx
+   1400017bb:	e8 90 0a 00 00       	call   140002250 <__mingw_GetSectionForAddress>
+   1400017c0:	48 89 c7             	mov    %rax,%rdi
+   1400017c3:	48 85 c0             	test   %rax,%rax
+   1400017c6:	0f 84 e6 00 00 00    	je     1400018b2 <mark_section_writable+0x152>
+   1400017cc:	48 8b 05 d5 58 00 00 	mov    0x58d5(%rip),%rax        # 1400070a8 <the_secs>
+   1400017d3:	48 8d 1c b6          	lea    (%rsi,%rsi,4),%rbx
+   1400017d7:	48 c1 e3 03          	shl    $0x3,%rbx
+   1400017db:	48 01 d8             	add    %rbx,%rax
+   1400017de:	48 89 78 20          	mov    %rdi,0x20(%rax)
+   1400017e2:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+   1400017e8:	e8 a3 0b 00 00       	call   140002390 <_GetPEImageBase>
+   1400017ed:	8b 57 0c             	mov    0xc(%rdi),%edx
+   1400017f0:	41 b8 30 00 00 00    	mov    $0x30,%r8d
+   1400017f6:	48 8d 0c 10          	lea    (%rax,%rdx,1),%rcx
+   1400017fa:	48 8b 05 a7 58 00 00 	mov    0x58a7(%rip),%rax        # 1400070a8 <the_secs>
+   140001801:	48 8d 54 24 20       	lea    0x20(%rsp),%rdx
+   140001806:	48 89 4c 18 18       	mov    %rcx,0x18(%rax,%rbx,1)
+   14000180b:	ff 15 8f 69 00 00    	call   *0x698f(%rip)        # 1400081a0 <__imp_VirtualQuery>
+   140001811:	48 85 c0             	test   %rax,%rax
+   140001814:	0f 84 7d 00 00 00    	je     140001897 <mark_section_writable+0x137>
+   14000181a:	8b 44 24 44          	mov    0x44(%rsp),%eax
+   14000181e:	8d 50 fc             	lea    -0x4(%rax),%edx
+   140001821:	83 e2 fb             	and    $0xfffffffb,%edx
+   140001824:	74 08                	je     14000182e <mark_section_writable+0xce>
+   140001826:	8d 50 c0             	lea    -0x40(%rax),%edx
+   140001829:	83 e2 bf             	and    $0xffffffbf,%edx
+   14000182c:	75 12                	jne    140001840 <mark_section_writable+0xe0>
+   14000182e:	83 05 6f 58 00 00 01 	addl   $0x1,0x586f(%rip)        # 1400070a4 <maxSections>
+   140001835:	48 83 c4 50          	add    $0x50,%rsp
+   140001839:	5b                   	pop    %rbx
+   14000183a:	5e                   	pop    %rsi
+   14000183b:	5f                   	pop    %rdi
+   14000183c:	c3                   	ret
+   14000183d:	0f 1f 00             	nopl   (%rax)
+   140001840:	83 f8 02             	cmp    $0x2,%eax
+   140001843:	48 8b 4c 24 20       	mov    0x20(%rsp),%rcx
+   140001848:	48 8b 54 24 38       	mov    0x38(%rsp),%rdx
+   14000184d:	41 b8 40 00 00 00    	mov    $0x40,%r8d
+   140001853:	b8 04 00 00 00       	mov    $0x4,%eax
+   140001858:	44 0f 44 c0          	cmove  %eax,%r8d
+   14000185c:	48 03 1d 45 58 00 00 	add    0x5845(%rip),%rbx        # 1400070a8 <the_secs>
+   140001863:	48 89 4b 08          	mov    %rcx,0x8(%rbx)
+   140001867:	49 89 d9             	mov    %rbx,%r9
+   14000186a:	48 89 53 10          	mov    %rdx,0x10(%rbx)
+   14000186e:	ff 15 24 69 00 00    	call   *0x6924(%rip)        # 140008198 <__imp_VirtualProtect>
+   140001874:	85 c0                	test   %eax,%eax
+   140001876:	75 b6                	jne    14000182e <mark_section_writable+0xce>
+   140001878:	ff 15 ea 68 00 00    	call   *0x68ea(%rip)        # 140008168 <__imp_GetLastError>
+   14000187e:	48 8d 0d 93 29 00 00 	lea    0x2993(%rip),%rcx        # 140004218 <.rdata+0x78>
+   140001885:	89 c2                	mov    %eax,%edx
+   140001887:	e8 74 fe ff ff       	call   140001700 <__report_error>
+   14000188c:	0f 1f 40 00          	nopl   0x0(%rax)
+   140001890:	31 f6                	xor    %esi,%esi
+   140001892:	e9 21 ff ff ff       	jmp    1400017b8 <mark_section_writable+0x58>
+   140001897:	48 8b 05 0a 58 00 00 	mov    0x580a(%rip),%rax        # 1400070a8 <the_secs>
+   14000189e:	8b 57 08             	mov    0x8(%rdi),%edx
+   1400018a1:	48 8d 0d 38 29 00 00 	lea    0x2938(%rip),%rcx        # 1400041e0 <.rdata+0x40>
+   1400018a8:	4c 8b 44 18 18       	mov    0x18(%rax,%rbx,1),%r8
+   1400018ad:	e8 4e fe ff ff       	call   140001700 <__report_error>
+   1400018b2:	48 89 da             	mov    %rbx,%rdx
+   1400018b5:	48 8d 0d 04 29 00 00 	lea    0x2904(%rip),%rcx        # 1400041c0 <.rdata+0x20>
+   1400018bc:	e8 3f fe ff ff       	call   140001700 <__report_error>
+   1400018c1:	90                   	nop
+   1400018c2:	0f 1f 00             	nopl   (%rax)
+   1400018c5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   1400018cc:	00 00 00 00 
+
+00000001400018d0 <_pei386_runtime_relocator>:
+   1400018d0:	55                   	push   %rbp
+   1400018d1:	41 57                	push   %r15
+   1400018d3:	41 56                	push   %r14
+   1400018d5:	41 55                	push   %r13
+   1400018d7:	41 54                	push   %r12
+   1400018d9:	57                   	push   %rdi
+   1400018da:	56                   	push   %rsi
+   1400018db:	53                   	push   %rbx
+   1400018dc:	48 83 ec 48          	sub    $0x48,%rsp
+   1400018e0:	48 8d 6c 24 40       	lea    0x40(%rsp),%rbp
+   1400018e5:	8b 35 b5 57 00 00    	mov    0x57b5(%rip),%esi        # 1400070a0 <was_init.0>
+   1400018eb:	85 f6                	test   %esi,%esi
+   1400018ed:	74 11                	je     140001900 <_pei386_runtime_relocator+0x30>
+   1400018ef:	48 8d 65 08          	lea    0x8(%rbp),%rsp
+   1400018f3:	5b                   	pop    %rbx
+   1400018f4:	5e                   	pop    %rsi
+   1400018f5:	5f                   	pop    %rdi
+   1400018f6:	41 5c                	pop    %r12
+   1400018f8:	41 5d                	pop    %r13
+   1400018fa:	41 5e                	pop    %r14
+   1400018fc:	41 5f                	pop    %r15
+   1400018fe:	5d                   	pop    %rbp
+   1400018ff:	c3                   	ret
+   140001900:	c7 05 96 57 00 00 01 	movl   $0x1,0x5796(%rip)        # 1400070a0 <was_init.0>
+   140001907:	00 00 00 
+   14000190a:	e8 c1 09 00 00       	call   1400022d0 <__mingw_GetSectionCount>
+   14000190f:	48 98                	cltq
+   140001911:	48 8d 04 80          	lea    (%rax,%rax,4),%rax
+   140001915:	48 8d 04 c5 0f 00 00 	lea    0xf(,%rax,8),%rax
+   14000191c:	00 
+   14000191d:	48 83 e0 f0          	and    $0xfffffffffffffff0,%rax
+   140001921:	e8 fa 0b 00 00       	call   140002520 <___chkstk_ms>
+   140001926:	48 8b 3d 43 2a 00 00 	mov    0x2a43(%rip),%rdi        # 140004370 <.refptr.__RUNTIME_PSEUDO_RELOC_LIST_END__>
+   14000192d:	48 8b 1d 4c 2a 00 00 	mov    0x2a4c(%rip),%rbx        # 140004380 <.refptr.__RUNTIME_PSEUDO_RELOC_LIST__>
+   140001934:	48 29 c4             	sub    %rax,%rsp
+   140001937:	c7 05 63 57 00 00 00 	movl   $0x0,0x5763(%rip)        # 1400070a4 <maxSections>
+   14000193e:	00 00 00 
+   140001941:	48 8d 44 24 30       	lea    0x30(%rsp),%rax
+   140001946:	48 89 05 5b 57 00 00 	mov    %rax,0x575b(%rip)        # 1400070a8 <the_secs>
+   14000194d:	48 89 f8             	mov    %rdi,%rax
+   140001950:	48 29 d8             	sub    %rbx,%rax
+   140001953:	48 83 f8 07          	cmp    $0x7,%rax
+   140001957:	7e 96                	jle    1400018ef <_pei386_runtime_relocator+0x1f>
+   140001959:	48 83 f8 0b          	cmp    $0xb,%rax
+   14000195d:	0f 8f 85 01 00 00    	jg     140001ae8 <_pei386_runtime_relocator+0x218>
+   140001963:	8b 13                	mov    (%rbx),%edx
+   140001965:	85 d2                	test   %edx,%edx
+   140001967:	0f 85 90 01 00 00    	jne    140001afd <_pei386_runtime_relocator+0x22d>
+   14000196d:	8b 43 04             	mov    0x4(%rbx),%eax
+   140001970:	85 c0                	test   %eax,%eax
+   140001972:	0f 85 85 01 00 00    	jne    140001afd <_pei386_runtime_relocator+0x22d>
+   140001978:	8b 53 08             	mov    0x8(%rbx),%edx
+   14000197b:	83 fa 01             	cmp    $0x1,%edx
+   14000197e:	0f 85 cf 02 00 00    	jne    140001c53 <_pei386_runtime_relocator+0x383>
+   140001984:	48 83 c3 0c          	add    $0xc,%rbx
+   140001988:	4c 8b 35 d1 29 00 00 	mov    0x29d1(%rip),%r14        # 140004360 <.refptr.__ImageBase>
+   14000198f:	4c 8d 65 f8          	lea    -0x8(%rbp),%r12
+   140001993:	48 39 fb             	cmp    %rdi,%rbx
+   140001996:	72 7c                	jb     140001a14 <_pei386_runtime_relocator+0x144>
+   140001998:	e9 52 ff ff ff       	jmp    1400018ef <_pei386_runtime_relocator+0x1f>
+   14000199d:	0f 1f 00             	nopl   (%rax)
+   1400019a0:	83 fa 08             	cmp    $0x8,%edx
+   1400019a3:	0f 84 1f 02 00 00    	je     140001bc8 <_pei386_runtime_relocator+0x2f8>
+   1400019a9:	83 fa 10             	cmp    $0x10,%edx
+   1400019ac:	0f 85 79 02 00 00    	jne    140001c2b <_pei386_runtime_relocator+0x35b>
+   1400019b2:	41 0f b7 07          	movzwl (%r15),%eax
+   1400019b6:	66 85 c0             	test   %ax,%ax
+   1400019b9:	79 06                	jns    1400019c1 <_pei386_runtime_relocator+0xf1>
+   1400019bb:	48 0d 00 00 ff ff    	or     $0xffffffffffff0000,%rax
+   1400019c1:	4c 29 c0             	sub    %r8,%rax
+   1400019c4:	4c 01 c8             	add    %r9,%rax
+   1400019c7:	81 e1 c0 00 00 00    	and    $0xc0,%ecx
+   1400019cd:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+   1400019d1:	75 18                	jne    1400019eb <_pei386_runtime_relocator+0x11b>
+   1400019d3:	48 3d ff ff 00 00    	cmp    $0xffff,%rax
+   1400019d9:	0f 8f 60 02 00 00    	jg     140001c3f <_pei386_runtime_relocator+0x36f>
+   1400019df:	48 3d 00 80 ff ff    	cmp    $0xffffffffffff8000,%rax
+   1400019e5:	0f 8c 54 02 00 00    	jl     140001c3f <_pei386_runtime_relocator+0x36f>
+   1400019eb:	4c 89 f9             	mov    %r15,%rcx
+   1400019ee:	4d 89 e5             	mov    %r12,%r13
+   1400019f1:	e8 6a fd ff ff       	call   140001760 <mark_section_writable>
+   1400019f6:	41 b8 02 00 00 00    	mov    $0x2,%r8d
+   1400019fc:	4c 89 e2             	mov    %r12,%rdx
+   1400019ff:	4c 89 f9             	mov    %r15,%rcx
+   140001a02:	e8 a1 0c 00 00       	call   1400026a8 <memcpy>
+   140001a07:	48 83 c3 0c          	add    $0xc,%rbx
+   140001a0b:	48 39 fb             	cmp    %rdi,%rbx
+   140001a0e:	0f 83 7c 00 00 00    	jae    140001a90 <_pei386_runtime_relocator+0x1c0>
+   140001a14:	44 8b 03             	mov    (%rbx),%r8d
+   140001a17:	8b 4b 08             	mov    0x8(%rbx),%ecx
+   140001a1a:	44 8b 7b 04          	mov    0x4(%rbx),%r15d
+   140001a1e:	4d 01 f0             	add    %r14,%r8
+   140001a21:	0f b6 d1             	movzbl %cl,%edx
+   140001a24:	4d 8b 08             	mov    (%r8),%r9
+   140001a27:	4d 01 f7             	add    %r14,%r15
+   140001a2a:	83 fa 20             	cmp    $0x20,%edx
+   140001a2d:	0f 84 2d 01 00 00    	je     140001b60 <_pei386_runtime_relocator+0x290>
+   140001a33:	0f 86 67 ff ff ff    	jbe    1400019a0 <_pei386_runtime_relocator+0xd0>
+   140001a39:	83 fa 40             	cmp    $0x40,%edx
+   140001a3c:	0f 85 e9 01 00 00    	jne    140001c2b <_pei386_runtime_relocator+0x35b>
+   140001a42:	49 8b 07             	mov    (%r15),%rax
+   140001a45:	4c 29 c0             	sub    %r8,%rax
+   140001a48:	4c 01 c8             	add    %r9,%rax
+   140001a4b:	81 e1 c0 00 00 00    	and    $0xc0,%ecx
+   140001a51:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+   140001a55:	75 09                	jne    140001a60 <_pei386_runtime_relocator+0x190>
+   140001a57:	48 85 c0             	test   %rax,%rax
+   140001a5a:	0f 89 df 01 00 00    	jns    140001c3f <_pei386_runtime_relocator+0x36f>
+   140001a60:	4c 89 f9             	mov    %r15,%rcx
+   140001a63:	48 83 c3 0c          	add    $0xc,%rbx
+   140001a67:	4d 89 e5             	mov    %r12,%r13
+   140001a6a:	e8 f1 fc ff ff       	call   140001760 <mark_section_writable>
+   140001a6f:	41 b8 08 00 00 00    	mov    $0x8,%r8d
+   140001a75:	4c 89 e2             	mov    %r12,%rdx
+   140001a78:	4c 89 f9             	mov    %r15,%rcx
+   140001a7b:	e8 28 0c 00 00       	call   1400026a8 <memcpy>
+   140001a80:	48 39 fb             	cmp    %rdi,%rbx
+   140001a83:	72 8f                	jb     140001a14 <_pei386_runtime_relocator+0x144>
+   140001a85:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   140001a8c:	00 00 00 00 
+   140001a90:	8b 05 0e 56 00 00    	mov    0x560e(%rip),%eax        # 1400070a4 <maxSections>
+   140001a96:	85 c0                	test   %eax,%eax
+   140001a98:	0f 8e 51 fe ff ff    	jle    1400018ef <_pei386_runtime_relocator+0x1f>
+   140001a9e:	48 8b 3d f3 66 00 00 	mov    0x66f3(%rip),%rdi        # 140008198 <__imp_VirtualProtect>
+   140001aa5:	31 db                	xor    %ebx,%ebx
+   140001aa7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   140001aae:	00 00 
+   140001ab0:	48 8b 05 f1 55 00 00 	mov    0x55f1(%rip),%rax        # 1400070a8 <the_secs>
+   140001ab7:	48 01 d8             	add    %rbx,%rax
+   140001aba:	44 8b 00             	mov    (%rax),%r8d
+   140001abd:	45 85 c0             	test   %r8d,%r8d
+   140001ac0:	74 0d                	je     140001acf <_pei386_runtime_relocator+0x1ff>
+   140001ac2:	48 8b 50 10          	mov    0x10(%rax),%rdx
+   140001ac6:	48 8b 48 08          	mov    0x8(%rax),%rcx
+   140001aca:	4d 89 e9             	mov    %r13,%r9
+   140001acd:	ff d7                	call   *%rdi
+   140001acf:	83 c6 01             	add    $0x1,%esi
+   140001ad2:	48 83 c3 28          	add    $0x28,%rbx
+   140001ad6:	3b 35 c8 55 00 00    	cmp    0x55c8(%rip),%esi        # 1400070a4 <maxSections>
+   140001adc:	7c d2                	jl     140001ab0 <_pei386_runtime_relocator+0x1e0>
+   140001ade:	e9 0c fe ff ff       	jmp    1400018ef <_pei386_runtime_relocator+0x1f>
+   140001ae3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   140001ae8:	44 8b 0b             	mov    (%rbx),%r9d
+   140001aeb:	45 85 c9             	test   %r9d,%r9d
+   140001aee:	75 0d                	jne    140001afd <_pei386_runtime_relocator+0x22d>
+   140001af0:	44 8b 43 04          	mov    0x4(%rbx),%r8d
+   140001af4:	45 85 c0             	test   %r8d,%r8d
+   140001af7:	0f 84 1a 01 00 00    	je     140001c17 <_pei386_runtime_relocator+0x347>
+   140001afd:	48 39 fb             	cmp    %rdi,%rbx
+   140001b00:	0f 83 e9 fd ff ff    	jae    1400018ef <_pei386_runtime_relocator+0x1f>
+   140001b06:	4c 8b 35 53 28 00 00 	mov    0x2853(%rip),%r14        # 140004360 <.refptr.__ImageBase>
+   140001b0d:	4c 8d 6d f8          	lea    -0x8(%rbp),%r13
+   140001b11:	0f 1f 40 00          	nopl   0x0(%rax)
+   140001b15:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   140001b1c:	00 00 00 00 
+   140001b20:	44 8b 63 04          	mov    0x4(%rbx),%r12d
+   140001b24:	8b 03                	mov    (%rbx),%eax
+   140001b26:	48 83 c3 08          	add    $0x8,%rbx
+   140001b2a:	43 03 04 26          	add    (%r14,%r12,1),%eax
+   140001b2e:	4b 8d 0c 34          	lea    (%r12,%r14,1),%rcx
+   140001b32:	89 45 f8             	mov    %eax,-0x8(%rbp)
+   140001b35:	e8 26 fc ff ff       	call   140001760 <mark_section_writable>
+   140001b3a:	41 b8 04 00 00 00    	mov    $0x4,%r8d
+   140001b40:	4c 89 ea             	mov    %r13,%rdx
+   140001b43:	4b 8d 0c 34          	lea    (%r12,%r14,1),%rcx
+   140001b47:	e8 5c 0b 00 00       	call   1400026a8 <memcpy>
+   140001b4c:	48 39 fb             	cmp    %rdi,%rbx
+   140001b4f:	72 cf                	jb     140001b20 <_pei386_runtime_relocator+0x250>
+   140001b51:	e9 3a ff ff ff       	jmp    140001a90 <_pei386_runtime_relocator+0x1c0>
+   140001b56:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   140001b5d:	00 00 00 
+   140001b60:	41 8b 07             	mov    (%r15),%eax
+   140001b63:	85 c0                	test   %eax,%eax
+   140001b65:	79 0d                	jns    140001b74 <_pei386_runtime_relocator+0x2a4>
+   140001b67:	49 bb 00 00 00 00 ff 	movabs $0xffffffff00000000,%r11
+   140001b6e:	ff ff ff 
+   140001b71:	4c 09 d8             	or     %r11,%rax
+   140001b74:	4c 29 c0             	sub    %r8,%rax
+   140001b77:	4c 01 c8             	add    %r9,%rax
+   140001b7a:	81 e1 c0 00 00 00    	and    $0xc0,%ecx
+   140001b80:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+   140001b84:	75 1a                	jne    140001ba0 <_pei386_runtime_relocator+0x2d0>
+   140001b86:	b9 ff ff ff ff       	mov    $0xffffffff,%ecx
+   140001b8b:	48 39 c8             	cmp    %rcx,%rax
+   140001b8e:	0f 8f ab 00 00 00    	jg     140001c3f <_pei386_runtime_relocator+0x36f>
+   140001b94:	48 3d 00 00 00 80    	cmp    $0xffffffff80000000,%rax
+   140001b9a:	0f 8c 9f 00 00 00    	jl     140001c3f <_pei386_runtime_relocator+0x36f>
+   140001ba0:	4c 89 f9             	mov    %r15,%rcx
+   140001ba3:	4d 89 e5             	mov    %r12,%r13
+   140001ba6:	e8 b5 fb ff ff       	call   140001760 <mark_section_writable>
+   140001bab:	41 b8 04 00 00 00    	mov    $0x4,%r8d
+   140001bb1:	4c 89 e2             	mov    %r12,%rdx
+   140001bb4:	4c 89 f9             	mov    %r15,%rcx
+   140001bb7:	e8 ec 0a 00 00       	call   1400026a8 <memcpy>
+   140001bbc:	e9 46 fe ff ff       	jmp    140001a07 <_pei386_runtime_relocator+0x137>
+   140001bc1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   140001bc8:	41 0f b6 07          	movzbl (%r15),%eax
+   140001bcc:	84 c0                	test   %al,%al
+   140001bce:	79 06                	jns    140001bd6 <_pei386_runtime_relocator+0x306>
+   140001bd0:	48 0d 00 ff ff ff    	or     $0xffffffffffffff00,%rax
+   140001bd6:	4c 29 c0             	sub    %r8,%rax
+   140001bd9:	4c 01 c8             	add    %r9,%rax
+   140001bdc:	81 e1 c0 00 00 00    	and    $0xc0,%ecx
+   140001be2:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+   140001be6:	75 0e                	jne    140001bf6 <_pei386_runtime_relocator+0x326>
+   140001be8:	48 3d ff 00 00 00    	cmp    $0xff,%rax
+   140001bee:	7f 4f                	jg     140001c3f <_pei386_runtime_relocator+0x36f>
+   140001bf0:	48 83 f8 80          	cmp    $0xffffffffffffff80,%rax
+   140001bf4:	7c 49                	jl     140001c3f <_pei386_runtime_relocator+0x36f>
+   140001bf6:	4c 89 f9             	mov    %r15,%rcx
+   140001bf9:	4d 89 e5             	mov    %r12,%r13
+   140001bfc:	e8 5f fb ff ff       	call   140001760 <mark_section_writable>
+   140001c01:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+   140001c07:	4c 89 e2             	mov    %r12,%rdx
+   140001c0a:	4c 89 f9             	mov    %r15,%rcx
+   140001c0d:	e8 96 0a 00 00       	call   1400026a8 <memcpy>
+   140001c12:	e9 f0 fd ff ff       	jmp    140001a07 <_pei386_runtime_relocator+0x137>
+   140001c17:	8b 4b 08             	mov    0x8(%rbx),%ecx
+   140001c1a:	85 c9                	test   %ecx,%ecx
+   140001c1c:	0f 85 56 fd ff ff    	jne    140001978 <_pei386_runtime_relocator+0xa8>
+   140001c22:	48 83 c3 0c          	add    $0xc,%rbx
+   140001c26:	e9 38 fd ff ff       	jmp    140001963 <_pei386_runtime_relocator+0x93>
+   140001c2b:	48 8d 0d 46 26 00 00 	lea    0x2646(%rip),%rcx        # 140004278 <.rdata+0xd8>
+   140001c32:	48 c7 45 f8 00 00 00 	movq   $0x0,-0x8(%rbp)
+   140001c39:	00 
+   140001c3a:	e8 c1 fa ff ff       	call   140001700 <__report_error>
+   140001c3f:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+   140001c44:	4d 89 f8             	mov    %r15,%r8
+   140001c47:	48 8d 0d 5a 26 00 00 	lea    0x265a(%rip),%rcx        # 1400042a8 <.rdata+0x108>
+   140001c4e:	e8 ad fa ff ff       	call   140001700 <__report_error>
+   140001c53:	48 8d 0d e6 25 00 00 	lea    0x25e6(%rip),%rcx        # 140004240 <.rdata+0xa0>
+   140001c5a:	e8 a1 fa ff ff       	call   140001700 <__report_error>
+   140001c5f:	90                   	nop
+
+0000000140001c60 <__mingw_raise_matherr>:
+   140001c60:	48 83 ec 58          	sub    $0x58,%rsp
+   140001c64:	48 8b 05 45 54 00 00 	mov    0x5445(%rip),%rax        # 1400070b0 <stUserMathErr>
+   140001c6b:	48 85 c0             	test   %rax,%rax
+   140001c6e:	74 29                	je     140001c99 <__mingw_raise_matherr+0x39>
+   140001c70:	f2 0f 10 84 24 80 00 	movsd  0x80(%rsp),%xmm0
+   140001c77:	00 00 
+   140001c79:	66 0f 14 d3          	unpcklpd %xmm3,%xmm2
+   140001c7d:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+   140001c81:	48 8d 4c 24 20       	lea    0x20(%rsp),%rcx
+   140001c86:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+   140001c8b:	0f 11 54 24 30       	movups %xmm2,0x30(%rsp)
+   140001c90:	f2 0f 11 44 24 40    	movsd  %xmm0,0x40(%rsp)
+   140001c96:	ff d0                	call   *%rax
+   140001c98:	90                   	nop
+   140001c99:	48 83 c4 58          	add    $0x58,%rsp
+   140001c9d:	c3                   	ret
+   140001c9e:	66 90                	xchg   %ax,%ax
+
+0000000140001ca0 <__mingw_setusermatherr>:
+   140001ca0:	48 89 0d 09 54 00 00 	mov    %rcx,0x5409(%rip)        # 1400070b0 <stUserMathErr>
+   140001ca7:	e9 a4 09 00 00       	jmp    140002650 <__setusermatherr>
+   140001cac:	90                   	nop
+   140001cad:	90                   	nop
+   140001cae:	90                   	nop
+   140001caf:	90                   	nop
+
+0000000140001cb0 <_gnu_exception_handler>:
+   140001cb0:	53                   	push   %rbx
+   140001cb1:	48 83 ec 20          	sub    $0x20,%rsp
+   140001cb5:	48 8b 11             	mov    (%rcx),%rdx
+   140001cb8:	8b 02                	mov    (%rdx),%eax
+   140001cba:	48 89 cb             	mov    %rcx,%rbx
+   140001cbd:	89 c1                	mov    %eax,%ecx
+   140001cbf:	81 e1 ff ff ff 20    	and    $0x20ffffff,%ecx
+   140001cc5:	81 f9 43 43 47 20    	cmp    $0x20474343,%ecx
+   140001ccb:	0f 84 8f 00 00 00    	je     140001d60 <_gnu_exception_handler+0xb0>
+   140001cd1:	3d 96 00 00 c0       	cmp    $0xc0000096,%eax
+   140001cd6:	77 47                	ja     140001d1f <_gnu_exception_handler+0x6f>
+   140001cd8:	3d 8b 00 00 c0       	cmp    $0xc000008b,%eax
+   140001cdd:	76 61                	jbe    140001d40 <_gnu_exception_handler+0x90>
+   140001cdf:	05 73 ff ff 3f       	add    $0x3fffff73,%eax
+   140001ce4:	83 f8 09             	cmp    $0x9,%eax
+   140001ce7:	77 6b                	ja     140001d54 <_gnu_exception_handler+0xa4>
+   140001ce9:	48 8d 15 10 26 00 00 	lea    0x2610(%rip),%rdx        # 140004300 <.rdata>
+   140001cf0:	48 63 04 82          	movslq (%rdx,%rax,4),%rax
+   140001cf4:	48 01 d0             	add    %rdx,%rax
+   140001cf7:	ff e0                	jmp    *%rax
+   140001cf9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   140001d00:	31 d2                	xor    %edx,%edx
+   140001d02:	b9 08 00 00 00       	mov    $0x8,%ecx
+   140001d07:	e8 a4 09 00 00       	call   1400026b0 <signal>
+   140001d0c:	48 83 f8 01          	cmp    $0x1,%rax
+   140001d10:	0f 84 3e 01 00 00    	je     140001e54 <_gnu_exception_handler+0x1a4>
+   140001d16:	48 85 c0             	test   %rax,%rax
+   140001d19:	0f 85 01 01 00 00    	jne    140001e20 <_gnu_exception_handler+0x170>
+   140001d1f:	48 8b 05 aa 53 00 00 	mov    0x53aa(%rip),%rax        # 1400070d0 <__mingw_oldexcpt_handler>
+   140001d26:	48 85 c0             	test   %rax,%rax
+   140001d29:	74 45                	je     140001d70 <_gnu_exception_handler+0xc0>
+   140001d2b:	48 89 d9             	mov    %rbx,%rcx
+   140001d2e:	48 83 c4 20          	add    $0x20,%rsp
+   140001d32:	5b                   	pop    %rbx
+   140001d33:	48 ff e0             	rex.W jmp *%rax
+   140001d36:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   140001d3d:	00 00 00 
+   140001d40:	3d 05 00 00 c0       	cmp    $0xc0000005,%eax
+   140001d45:	0f 84 a5 00 00 00    	je     140001df0 <_gnu_exception_handler+0x140>
+   140001d4b:	77 33                	ja     140001d80 <_gnu_exception_handler+0xd0>
+   140001d4d:	3d 02 00 00 80       	cmp    $0x80000002,%eax
+   140001d52:	75 cb                	jne    140001d1f <_gnu_exception_handler+0x6f>
+   140001d54:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+   140001d59:	48 83 c4 20          	add    $0x20,%rsp
+   140001d5d:	5b                   	pop    %rbx
+   140001d5e:	c3                   	ret
+   140001d5f:	90                   	nop
+   140001d60:	f6 42 04 01          	testb  $0x1,0x4(%rdx)
+   140001d64:	0f 85 67 ff ff ff    	jne    140001cd1 <_gnu_exception_handler+0x21>
+   140001d6a:	eb e8                	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001d6c:	0f 1f 40 00          	nopl   0x0(%rax)
+   140001d70:	31 c0                	xor    %eax,%eax
+   140001d72:	48 83 c4 20          	add    $0x20,%rsp
+   140001d76:	5b                   	pop    %rbx
+   140001d77:	c3                   	ret
+   140001d78:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   140001d7f:	00 
+   140001d80:	3d 08 00 00 c0       	cmp    $0xc0000008,%eax
+   140001d85:	74 cd                	je     140001d54 <_gnu_exception_handler+0xa4>
+   140001d87:	3d 1d 00 00 c0       	cmp    $0xc000001d,%eax
+   140001d8c:	75 91                	jne    140001d1f <_gnu_exception_handler+0x6f>
+   140001d8e:	31 d2                	xor    %edx,%edx
+   140001d90:	b9 04 00 00 00       	mov    $0x4,%ecx
+   140001d95:	e8 16 09 00 00       	call   1400026b0 <signal>
+   140001d9a:	48 83 f8 01          	cmp    $0x1,%rax
+   140001d9e:	0f 84 9c 00 00 00    	je     140001e40 <_gnu_exception_handler+0x190>
+   140001da4:	48 85 c0             	test   %rax,%rax
+   140001da7:	0f 84 72 ff ff ff    	je     140001d1f <_gnu_exception_handler+0x6f>
+   140001dad:	b9 04 00 00 00       	mov    $0x4,%ecx
+   140001db2:	ff d0                	call   *%rax
+   140001db4:	eb 9e                	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001db6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   140001dbd:	00 00 00 
+   140001dc0:	31 d2                	xor    %edx,%edx
+   140001dc2:	b9 08 00 00 00       	mov    $0x8,%ecx
+   140001dc7:	e8 e4 08 00 00       	call   1400026b0 <signal>
+   140001dcc:	48 83 f8 01          	cmp    $0x1,%rax
+   140001dd0:	0f 85 40 ff ff ff    	jne    140001d16 <_gnu_exception_handler+0x66>
+   140001dd6:	ba 01 00 00 00       	mov    $0x1,%edx
+   140001ddb:	b9 08 00 00 00       	mov    $0x8,%ecx
+   140001de0:	e8 cb 08 00 00       	call   1400026b0 <signal>
+   140001de5:	e9 6a ff ff ff       	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001dea:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   140001df0:	31 d2                	xor    %edx,%edx
+   140001df2:	b9 0b 00 00 00       	mov    $0xb,%ecx
+   140001df7:	e8 b4 08 00 00       	call   1400026b0 <signal>
+   140001dfc:	48 83 f8 01          	cmp    $0x1,%rax
+   140001e00:	74 2a                	je     140001e2c <_gnu_exception_handler+0x17c>
+   140001e02:	48 85 c0             	test   %rax,%rax
+   140001e05:	0f 84 14 ff ff ff    	je     140001d1f <_gnu_exception_handler+0x6f>
+   140001e0b:	b9 0b 00 00 00       	mov    $0xb,%ecx
+   140001e10:	ff d0                	call   *%rax
+   140001e12:	e9 3d ff ff ff       	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001e17:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   140001e1e:	00 00 
+   140001e20:	b9 08 00 00 00       	mov    $0x8,%ecx
+   140001e25:	ff d0                	call   *%rax
+   140001e27:	e9 28 ff ff ff       	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001e2c:	ba 01 00 00 00       	mov    $0x1,%edx
+   140001e31:	b9 0b 00 00 00       	mov    $0xb,%ecx
+   140001e36:	e8 75 08 00 00       	call   1400026b0 <signal>
+   140001e3b:	e9 14 ff ff ff       	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001e40:	ba 01 00 00 00       	mov    $0x1,%edx
+   140001e45:	b9 04 00 00 00       	mov    $0x4,%ecx
+   140001e4a:	e8 61 08 00 00       	call   1400026b0 <signal>
+   140001e4f:	e9 00 ff ff ff       	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001e54:	ba 01 00 00 00       	mov    $0x1,%edx
+   140001e59:	b9 08 00 00 00       	mov    $0x8,%ecx
+   140001e5e:	e8 4d 08 00 00       	call   1400026b0 <signal>
+   140001e63:	e8 b8 02 00 00       	call   140002120 <_fpreset>
+   140001e68:	e9 e7 fe ff ff       	jmp    140001d54 <_gnu_exception_handler+0xa4>
+   140001e6d:	90                   	nop
+   140001e6e:	90                   	nop
+   140001e6f:	90                   	nop
+   140001e70:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   140001e77:	00 00 00 
+   140001e7a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000140001e80 <__mingwthr_run_key_dtors.part.0>:
+   140001e80:	55                   	push   %rbp
+   140001e81:	57                   	push   %rdi
+   140001e82:	56                   	push   %rsi
+   140001e83:	53                   	push   %rbx
+   140001e84:	48 83 ec 28          	sub    $0x28,%rsp
+   140001e88:	48 8d 0d 71 52 00 00 	lea    0x5271(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140001e8f:	ff 15 cb 62 00 00    	call   *0x62cb(%rip)        # 140008160 <__imp_EnterCriticalSection>
+   140001e95:	48 8b 1d 44 52 00 00 	mov    0x5244(%rip),%rbx        # 1400070e0 <key_dtor_list>
+   140001e9c:	48 85 db             	test   %rbx,%rbx
+   140001e9f:	74 33                	je     140001ed4 <__mingwthr_run_key_dtors.part.0+0x54>
+   140001ea1:	48 8b 2d e8 62 00 00 	mov    0x62e8(%rip),%rbp        # 140008190 <__imp_TlsGetValue>
+   140001ea8:	48 8b 3d b9 62 00 00 	mov    0x62b9(%rip),%rdi        # 140008168 <__imp_GetLastError>
+   140001eaf:	90                   	nop
+   140001eb0:	8b 0b                	mov    (%rbx),%ecx
+   140001eb2:	ff d5                	call   *%rbp
+   140001eb4:	48 89 c6             	mov    %rax,%rsi
+   140001eb7:	ff d7                	call   *%rdi
+   140001eb9:	48 85 f6             	test   %rsi,%rsi
+   140001ebc:	74 0d                	je     140001ecb <__mingwthr_run_key_dtors.part.0+0x4b>
+   140001ebe:	85 c0                	test   %eax,%eax
+   140001ec0:	75 09                	jne    140001ecb <__mingwthr_run_key_dtors.part.0+0x4b>
+   140001ec2:	48 8b 43 08          	mov    0x8(%rbx),%rax
+   140001ec6:	48 89 f1             	mov    %rsi,%rcx
+   140001ec9:	ff d0                	call   *%rax
+   140001ecb:	48 8b 5b 10          	mov    0x10(%rbx),%rbx
+   140001ecf:	48 85 db             	test   %rbx,%rbx
+   140001ed2:	75 dc                	jne    140001eb0 <__mingwthr_run_key_dtors.part.0+0x30>
+   140001ed4:	48 8d 0d 25 52 00 00 	lea    0x5225(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140001edb:	48 83 c4 28          	add    $0x28,%rsp
+   140001edf:	5b                   	pop    %rbx
+   140001ee0:	5e                   	pop    %rsi
+   140001ee1:	5f                   	pop    %rdi
+   140001ee2:	5d                   	pop    %rbp
+   140001ee3:	48 ff 25 8e 62 00 00 	rex.W jmp *0x628e(%rip)        # 140008178 <__imp_LeaveCriticalSection>
+   140001eea:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000140001ef0 <___w64_mingwthr_add_key_dtor>:
+   140001ef0:	48 83 ec 38          	sub    $0x38,%rsp
+   140001ef4:	8b 05 ee 51 00 00    	mov    0x51ee(%rip),%eax        # 1400070e8 <__mingwthr_cs_init>
+   140001efa:	41 89 c9             	mov    %ecx,%r9d
+   140001efd:	85 c0                	test   %eax,%eax
+   140001eff:	75 0f                	jne    140001f10 <___w64_mingwthr_add_key_dtor+0x20>
+   140001f01:	31 c0                	xor    %eax,%eax
+   140001f03:	48 83 c4 38          	add    $0x38,%rsp
+   140001f07:	c3                   	ret
+   140001f08:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   140001f0f:	00 
+   140001f10:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+   140001f15:	b9 01 00 00 00       	mov    $0x1,%ecx
+   140001f1a:	ba 18 00 00 00       	mov    $0x18,%edx
+   140001f1f:	44 89 4c 24 40       	mov    %r9d,0x40(%rsp)
+   140001f24:	e8 57 07 00 00       	call   140002680 <calloc>
+   140001f29:	48 85 c0             	test   %rax,%rax
+   140001f2c:	74 49                	je     140001f77 <___w64_mingwthr_add_key_dtor+0x87>
+   140001f2e:	44 8b 4c 24 40       	mov    0x40(%rsp),%r9d
+   140001f33:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+   140001f38:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+   140001f3d:	48 8d 0d bc 51 00 00 	lea    0x51bc(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140001f44:	44 89 08             	mov    %r9d,(%rax)
+   140001f47:	4c 89 40 08          	mov    %r8,0x8(%rax)
+   140001f4b:	ff 15 0f 62 00 00    	call   *0x620f(%rip)        # 140008160 <__imp_EnterCriticalSection>
+   140001f51:	48 8b 15 88 51 00 00 	mov    0x5188(%rip),%rdx        # 1400070e0 <key_dtor_list>
+   140001f58:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+   140001f5d:	48 8d 0d 9c 51 00 00 	lea    0x519c(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140001f64:	48 89 50 10          	mov    %rdx,0x10(%rax)
+   140001f68:	48 89 05 71 51 00 00 	mov    %rax,0x5171(%rip)        # 1400070e0 <key_dtor_list>
+   140001f6f:	ff 15 03 62 00 00    	call   *0x6203(%rip)        # 140008178 <__imp_LeaveCriticalSection>
+   140001f75:	eb 8a                	jmp    140001f01 <___w64_mingwthr_add_key_dtor+0x11>
+   140001f77:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+   140001f7c:	eb 85                	jmp    140001f03 <___w64_mingwthr_add_key_dtor+0x13>
+   140001f7e:	66 90                	xchg   %ax,%ax
+
+0000000140001f80 <___w64_mingwthr_remove_key_dtor>:
+   140001f80:	48 83 ec 28          	sub    $0x28,%rsp
+   140001f84:	8b 05 5e 51 00 00    	mov    0x515e(%rip),%eax        # 1400070e8 <__mingwthr_cs_init>
+   140001f8a:	85 c0                	test   %eax,%eax
+   140001f8c:	75 0a                	jne    140001f98 <___w64_mingwthr_remove_key_dtor+0x18>
+   140001f8e:	31 c0                	xor    %eax,%eax
+   140001f90:	48 83 c4 28          	add    $0x28,%rsp
+   140001f94:	c3                   	ret
+   140001f95:	0f 1f 00             	nopl   (%rax)
+   140001f98:	89 4c 24 30          	mov    %ecx,0x30(%rsp)
+   140001f9c:	48 8d 0d 5d 51 00 00 	lea    0x515d(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140001fa3:	ff 15 b7 61 00 00    	call   *0x61b7(%rip)        # 140008160 <__imp_EnterCriticalSection>
+   140001fa9:	48 8b 0d 30 51 00 00 	mov    0x5130(%rip),%rcx        # 1400070e0 <key_dtor_list>
+   140001fb0:	48 85 c9             	test   %rcx,%rcx
+   140001fb3:	74 2e                	je     140001fe3 <___w64_mingwthr_remove_key_dtor+0x63>
+   140001fb5:	8b 54 24 30          	mov    0x30(%rsp),%edx
+   140001fb9:	45 31 c0             	xor    %r8d,%r8d
+   140001fbc:	eb 0d                	jmp    140001fcb <___w64_mingwthr_remove_key_dtor+0x4b>
+   140001fbe:	66 90                	xchg   %ax,%ax
+   140001fc0:	49 89 c8             	mov    %rcx,%r8
+   140001fc3:	48 85 c0             	test   %rax,%rax
+   140001fc6:	74 1b                	je     140001fe3 <___w64_mingwthr_remove_key_dtor+0x63>
+   140001fc8:	48 89 c1             	mov    %rax,%rcx
+   140001fcb:	8b 01                	mov    (%rcx),%eax
+   140001fcd:	39 d0                	cmp    %edx,%eax
+   140001fcf:	48 8b 41 10          	mov    0x10(%rcx),%rax
+   140001fd3:	75 eb                	jne    140001fc0 <___w64_mingwthr_remove_key_dtor+0x40>
+   140001fd5:	4d 85 c0             	test   %r8,%r8
+   140001fd8:	74 26                	je     140002000 <___w64_mingwthr_remove_key_dtor+0x80>
+   140001fda:	49 89 40 10          	mov    %rax,0x10(%r8)
+   140001fde:	e8 b5 06 00 00       	call   140002698 <free>
+   140001fe3:	48 8d 0d 16 51 00 00 	lea    0x5116(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140001fea:	ff 15 88 61 00 00    	call   *0x6188(%rip)        # 140008178 <__imp_LeaveCriticalSection>
+   140001ff0:	31 c0                	xor    %eax,%eax
+   140001ff2:	48 83 c4 28          	add    $0x28,%rsp
+   140001ff6:	c3                   	ret
+   140001ff7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   140001ffe:	00 00 
+   140002000:	48 89 05 d9 50 00 00 	mov    %rax,0x50d9(%rip)        # 1400070e0 <key_dtor_list>
+   140002007:	eb d5                	jmp    140001fde <___w64_mingwthr_remove_key_dtor+0x5e>
+   140002009:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000140002010 <__mingw_TLScallback>:
+   140002010:	48 83 ec 38          	sub    $0x38,%rsp
+   140002014:	83 fa 02             	cmp    $0x2,%edx
+   140002017:	0f 84 bb 00 00 00    	je     1400020d8 <__mingw_TLScallback+0xc8>
+   14000201d:	77 29                	ja     140002048 <__mingw_TLScallback+0x38>
+   14000201f:	85 d2                	test   %edx,%edx
+   140002021:	74 3d                	je     140002060 <__mingw_TLScallback+0x50>
+   140002023:	8b 05 bf 50 00 00    	mov    0x50bf(%rip),%eax        # 1400070e8 <__mingwthr_cs_init>
+   140002029:	85 c0                	test   %eax,%eax
+   14000202b:	0f 84 cf 00 00 00    	je     140002100 <__mingw_TLScallback+0xf0>
+   140002031:	c7 05 ad 50 00 00 01 	movl   $0x1,0x50ad(%rip)        # 1400070e8 <__mingwthr_cs_init>
+   140002038:	00 00 00 
+   14000203b:	b8 01 00 00 00       	mov    $0x1,%eax
+   140002040:	48 83 c4 38          	add    $0x38,%rsp
+   140002044:	c3                   	ret
+   140002045:	0f 1f 00             	nopl   (%rax)
+   140002048:	83 fa 03             	cmp    $0x3,%edx
+   14000204b:	75 ee                	jne    14000203b <__mingw_TLScallback+0x2b>
+   14000204d:	8b 05 95 50 00 00    	mov    0x5095(%rip),%eax        # 1400070e8 <__mingwthr_cs_init>
+   140002053:	85 c0                	test   %eax,%eax
+   140002055:	74 e4                	je     14000203b <__mingw_TLScallback+0x2b>
+   140002057:	e8 24 fe ff ff       	call   140001e80 <__mingwthr_run_key_dtors.part.0>
+   14000205c:	eb dd                	jmp    14000203b <__mingw_TLScallback+0x2b>
+   14000205e:	66 90                	xchg   %ax,%ax
+   140002060:	8b 05 82 50 00 00    	mov    0x5082(%rip),%eax        # 1400070e8 <__mingwthr_cs_init>
+   140002066:	85 c0                	test   %eax,%eax
+   140002068:	0f 85 82 00 00 00    	jne    1400020f0 <__mingw_TLScallback+0xe0>
+   14000206e:	8b 05 74 50 00 00    	mov    0x5074(%rip),%eax        # 1400070e8 <__mingwthr_cs_init>
+   140002074:	83 f8 01             	cmp    $0x1,%eax
+   140002077:	75 c2                	jne    14000203b <__mingw_TLScallback+0x2b>
+   140002079:	48 8b 05 60 50 00 00 	mov    0x5060(%rip),%rax        # 1400070e0 <key_dtor_list>
+   140002080:	48 85 c0             	test   %rax,%rax
+   140002083:	74 26                	je     1400020ab <__mingw_TLScallback+0x9b>
+   140002085:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000208c:	00 00 00 00 
+   140002090:	48 89 c1             	mov    %rax,%rcx
+   140002093:	48 8b 40 10          	mov    0x10(%rax),%rax
+   140002097:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+   14000209c:	e8 f7 05 00 00       	call   140002698 <free>
+   1400020a1:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+   1400020a6:	48 85 c0             	test   %rax,%rax
+   1400020a9:	75 e5                	jne    140002090 <__mingw_TLScallback+0x80>
+   1400020ab:	48 8d 0d 4e 50 00 00 	lea    0x504e(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   1400020b2:	48 c7 05 23 50 00 00 	movq   $0x0,0x5023(%rip)        # 1400070e0 <key_dtor_list>
+   1400020b9:	00 00 00 00 
+   1400020bd:	c7 05 21 50 00 00 00 	movl   $0x0,0x5021(%rip)        # 1400070e8 <__mingwthr_cs_init>
+   1400020c4:	00 00 00 
+   1400020c7:	ff 15 8b 60 00 00    	call   *0x608b(%rip)        # 140008158 <__IAT_start__>
+   1400020cd:	e9 69 ff ff ff       	jmp    14000203b <__mingw_TLScallback+0x2b>
+   1400020d2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   1400020d8:	e8 43 00 00 00       	call   140002120 <_fpreset>
+   1400020dd:	b8 01 00 00 00       	mov    $0x1,%eax
+   1400020e2:	48 83 c4 38          	add    $0x38,%rsp
+   1400020e6:	c3                   	ret
+   1400020e7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   1400020ee:	00 00 
+   1400020f0:	e8 8b fd ff ff       	call   140001e80 <__mingwthr_run_key_dtors.part.0>
+   1400020f5:	e9 74 ff ff ff       	jmp    14000206e <__mingw_TLScallback+0x5e>
+   1400020fa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   140002100:	48 8d 0d f9 4f 00 00 	lea    0x4ff9(%rip),%rcx        # 140007100 <__mingwthr_cs>
+   140002107:	ff 15 63 60 00 00    	call   *0x6063(%rip)        # 140008170 <__imp_InitializeCriticalSection>
+   14000210d:	e9 1f ff ff ff       	jmp    140002031 <__mingw_TLScallback+0x21>
+   140002112:	90                   	nop
+   140002113:	90                   	nop
+   140002114:	90                   	nop
+   140002115:	90                   	nop
+   140002116:	90                   	nop
+   140002117:	90                   	nop
+   140002118:	90                   	nop
+   140002119:	90                   	nop
+   14000211a:	90                   	nop
+   14000211b:	90                   	nop
+   14000211c:	90                   	nop
+   14000211d:	90                   	nop
+   14000211e:	90                   	nop
+   14000211f:	90                   	nop
+
+0000000140002120 <_fpreset>:
+   140002120:	db e3                	fninit
+   140002122:	c3                   	ret
+   140002123:	90                   	nop
+   140002124:	90                   	nop
+   140002125:	90                   	nop
+   140002126:	90                   	nop
+   140002127:	90                   	nop
+   140002128:	90                   	nop
+   140002129:	90                   	nop
+   14000212a:	90                   	nop
+   14000212b:	90                   	nop
+   14000212c:	90                   	nop
+   14000212d:	90                   	nop
+   14000212e:	90                   	nop
+   14000212f:	90                   	nop
+
+0000000140002130 <_ValidateImageBase>:
+   140002130:	31 c0                	xor    %eax,%eax
+   140002132:	66 81 39 4d 5a       	cmpw   $0x5a4d,(%rcx)
+   140002137:	75 0f                	jne    140002148 <_ValidateImageBase+0x18>
+   140002139:	48 63 51 3c          	movslq 0x3c(%rcx),%rdx
+   14000213d:	48 01 d1             	add    %rdx,%rcx
+   140002140:	81 39 50 45 00 00    	cmpl   $0x4550,(%rcx)
+   140002146:	74 08                	je     140002150 <_ValidateImageBase+0x20>
+   140002148:	c3                   	ret
+   140002149:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   140002150:	31 c0                	xor    %eax,%eax
+   140002152:	66 81 79 18 0b 02    	cmpw   $0x20b,0x18(%rcx)
+   140002158:	0f 94 c0             	sete   %al
+   14000215b:	c3                   	ret
+   14000215c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000140002160 <_FindPESection>:
+   140002160:	48 63 41 3c          	movslq 0x3c(%rcx),%rax
+   140002164:	48 01 c8             	add    %rcx,%rax
+   140002167:	0f b7 48 06          	movzwl 0x6(%rax),%ecx
+   14000216b:	66 85 c9             	test   %cx,%cx
+   14000216e:	74 3d                	je     1400021ad <_FindPESection+0x4d>
+   140002170:	44 0f b7 40 14       	movzwl 0x14(%rax),%r8d
+   140002175:	83 e9 01             	sub    $0x1,%ecx
+   140002178:	48 8d 0c 89          	lea    (%rcx,%rcx,4),%rcx
+   14000217c:	4a 8d 44 00 18       	lea    0x18(%rax,%r8,1),%rax
+   140002181:	4c 8d 4c c8 28       	lea    0x28(%rax,%rcx,8),%r9
+   140002186:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   14000218d:	00 00 00 
+   140002190:	44 8b 40 0c          	mov    0xc(%rax),%r8d
+   140002194:	4c 89 c1             	mov    %r8,%rcx
+   140002197:	4c 39 c2             	cmp    %r8,%rdx
+   14000219a:	72 08                	jb     1400021a4 <_FindPESection+0x44>
+   14000219c:	03 48 08             	add    0x8(%rax),%ecx
+   14000219f:	48 39 ca             	cmp    %rcx,%rdx
+   1400021a2:	72 0b                	jb     1400021af <_FindPESection+0x4f>
+   1400021a4:	48 83 c0 28          	add    $0x28,%rax
+   1400021a8:	4c 39 c8             	cmp    %r9,%rax
+   1400021ab:	75 e3                	jne    140002190 <_FindPESection+0x30>
+   1400021ad:	31 c0                	xor    %eax,%eax
+   1400021af:	c3                   	ret
+
+00000001400021b0 <_FindPESectionByName>:
+   1400021b0:	55                   	push   %rbp
+   1400021b1:	57                   	push   %rdi
+   1400021b2:	56                   	push   %rsi
+   1400021b3:	53                   	push   %rbx
+   1400021b4:	48 83 ec 28          	sub    $0x28,%rsp
+   1400021b8:	48 89 cf             	mov    %rcx,%rdi
+   1400021bb:	e8 f8 04 00 00       	call   1400026b8 <strlen>
+   1400021c0:	48 83 f8 08          	cmp    $0x8,%rax
+   1400021c4:	77 0e                	ja     1400021d4 <_FindPESectionByName+0x24>
+   1400021c6:	48 8b 05 93 21 00 00 	mov    0x2193(%rip),%rax        # 140004360 <.refptr.__ImageBase>
+   1400021cd:	66 81 38 4d 5a       	cmpw   $0x5a4d,(%rax)
+   1400021d2:	74 14                	je     1400021e8 <_FindPESectionByName+0x38>
+   1400021d4:	31 db                	xor    %ebx,%ebx
+   1400021d6:	48 89 d8             	mov    %rbx,%rax
+   1400021d9:	48 83 c4 28          	add    $0x28,%rsp
+   1400021dd:	5b                   	pop    %rbx
+   1400021de:	5e                   	pop    %rsi
+   1400021df:	5f                   	pop    %rdi
+   1400021e0:	5d                   	pop    %rbp
+   1400021e1:	c3                   	ret
+   1400021e2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   1400021e8:	48 63 68 3c          	movslq 0x3c(%rax),%rbp
+   1400021ec:	48 01 c5             	add    %rax,%rbp
+   1400021ef:	81 7d 00 50 45 00 00 	cmpl   $0x4550,0x0(%rbp)
+   1400021f6:	75 dc                	jne    1400021d4 <_FindPESectionByName+0x24>
+   1400021f8:	66 81 7d 18 0b 02    	cmpw   $0x20b,0x18(%rbp)
+   1400021fe:	75 d4                	jne    1400021d4 <_FindPESectionByName+0x24>
+   140002200:	66 83 7d 06 00       	cmpw   $0x0,0x6(%rbp)
+   140002205:	74 cd                	je     1400021d4 <_FindPESectionByName+0x24>
+   140002207:	0f b7 45 14          	movzwl 0x14(%rbp),%eax
+   14000220b:	31 f6                	xor    %esi,%esi
+   14000220d:	48 8d 5c 05 18       	lea    0x18(%rbp,%rax,1),%rbx
+   140002212:	0f 1f 00             	nopl   (%rax)
+   140002215:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000221c:	00 00 00 00 
+   140002220:	41 b8 08 00 00 00    	mov    $0x8,%r8d
+   140002226:	48 89 fa             	mov    %rdi,%rdx
+   140002229:	48 89 d9             	mov    %rbx,%rcx
+   14000222c:	e8 8f 04 00 00       	call   1400026c0 <strncmp>
+   140002231:	85 c0                	test   %eax,%eax
+   140002233:	74 a1                	je     1400021d6 <_FindPESectionByName+0x26>
+   140002235:	0f b7 45 06          	movzwl 0x6(%rbp),%eax
+   140002239:	83 c6 01             	add    $0x1,%esi
+   14000223c:	48 83 c3 28          	add    $0x28,%rbx
+   140002240:	39 c6                	cmp    %eax,%esi
+   140002242:	72 dc                	jb     140002220 <_FindPESectionByName+0x70>
+   140002244:	eb 8e                	jmp    1400021d4 <_FindPESectionByName+0x24>
+   140002246:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   14000224d:	00 00 00 
+
+0000000140002250 <__mingw_GetSectionForAddress>:
+   140002250:	48 8b 15 09 21 00 00 	mov    0x2109(%rip),%rdx        # 140004360 <.refptr.__ImageBase>
+   140002257:	31 c0                	xor    %eax,%eax
+   140002259:	66 81 3a 4d 5a       	cmpw   $0x5a4d,(%rdx)
+   14000225e:	75 10                	jne    140002270 <__mingw_GetSectionForAddress+0x20>
+   140002260:	4c 63 42 3c          	movslq 0x3c(%rdx),%r8
+   140002264:	49 01 d0             	add    %rdx,%r8
+   140002267:	41 81 38 50 45 00 00 	cmpl   $0x4550,(%r8)
+   14000226e:	74 08                	je     140002278 <__mingw_GetSectionForAddress+0x28>
+   140002270:	c3                   	ret
+   140002271:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   140002278:	66 41 81 78 18 0b 02 	cmpw   $0x20b,0x18(%r8)
+   14000227f:	75 ef                	jne    140002270 <__mingw_GetSectionForAddress+0x20>
+   140002281:	45 0f b7 48 06       	movzwl 0x6(%r8),%r9d
+   140002286:	66 45 85 c9          	test   %r9w,%r9w
+   14000228a:	74 e4                	je     140002270 <__mingw_GetSectionForAddress+0x20>
+   14000228c:	41 0f b7 40 14       	movzwl 0x14(%r8),%eax
+   140002291:	48 29 d1             	sub    %rdx,%rcx
+   140002294:	41 8d 51 ff          	lea    -0x1(%r9),%edx
+   140002298:	48 8d 14 92          	lea    (%rdx,%rdx,4),%rdx
+   14000229c:	49 8d 44 00 18       	lea    0x18(%r8,%rax,1),%rax
+   1400022a1:	4c 8d 4c d0 28       	lea    0x28(%rax,%rdx,8),%r9
+   1400022a6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   1400022ad:	00 00 00 
+   1400022b0:	44 8b 40 0c          	mov    0xc(%rax),%r8d
+   1400022b4:	4c 89 c2             	mov    %r8,%rdx
+   1400022b7:	4c 39 c1             	cmp    %r8,%rcx
+   1400022ba:	72 08                	jb     1400022c4 <__mingw_GetSectionForAddress+0x74>
+   1400022bc:	03 50 08             	add    0x8(%rax),%edx
+   1400022bf:	48 39 d1             	cmp    %rdx,%rcx
+   1400022c2:	72 ac                	jb     140002270 <__mingw_GetSectionForAddress+0x20>
+   1400022c4:	48 83 c0 28          	add    $0x28,%rax
+   1400022c8:	4c 39 c8             	cmp    %r9,%rax
+   1400022cb:	75 e3                	jne    1400022b0 <__mingw_GetSectionForAddress+0x60>
+   1400022cd:	31 c0                	xor    %eax,%eax
+   1400022cf:	c3                   	ret
+
+00000001400022d0 <__mingw_GetSectionCount>:
+   1400022d0:	48 8b 05 89 20 00 00 	mov    0x2089(%rip),%rax        # 140004360 <.refptr.__ImageBase>
+   1400022d7:	31 c9                	xor    %ecx,%ecx
+   1400022d9:	66 81 38 4d 5a       	cmpw   $0x5a4d,(%rax)
+   1400022de:	75 0f                	jne    1400022ef <__mingw_GetSectionCount+0x1f>
+   1400022e0:	48 63 50 3c          	movslq 0x3c(%rax),%rdx
+   1400022e4:	48 01 d0             	add    %rdx,%rax
+   1400022e7:	81 38 50 45 00 00    	cmpl   $0x4550,(%rax)
+   1400022ed:	74 09                	je     1400022f8 <__mingw_GetSectionCount+0x28>
+   1400022ef:	89 c8                	mov    %ecx,%eax
+   1400022f1:	c3                   	ret
+   1400022f2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   1400022f8:	66 81 78 18 0b 02    	cmpw   $0x20b,0x18(%rax)
+   1400022fe:	75 ef                	jne    1400022ef <__mingw_GetSectionCount+0x1f>
+   140002300:	0f b7 48 06          	movzwl 0x6(%rax),%ecx
+   140002304:	89 c8                	mov    %ecx,%eax
+   140002306:	c3                   	ret
+   140002307:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   14000230e:	00 00 
+
+0000000140002310 <_FindPESectionExec>:
+   140002310:	4c 8b 05 49 20 00 00 	mov    0x2049(%rip),%r8        # 140004360 <.refptr.__ImageBase>
+   140002317:	31 c0                	xor    %eax,%eax
+   140002319:	66 41 81 38 4d 5a    	cmpw   $0x5a4d,(%r8)
+   14000231f:	75 0f                	jne    140002330 <_FindPESectionExec+0x20>
+   140002321:	49 63 50 3c          	movslq 0x3c(%r8),%rdx
+   140002325:	4c 01 c2             	add    %r8,%rdx
+   140002328:	81 3a 50 45 00 00    	cmpl   $0x4550,(%rdx)
+   14000232e:	74 08                	je     140002338 <_FindPESectionExec+0x28>
+   140002330:	c3                   	ret
+   140002331:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   140002338:	66 81 7a 18 0b 02    	cmpw   $0x20b,0x18(%rdx)
+   14000233e:	75 f0                	jne    140002330 <_FindPESectionExec+0x20>
+   140002340:	44 0f b7 42 06       	movzwl 0x6(%rdx),%r8d
+   140002345:	66 45 85 c0          	test   %r8w,%r8w
+   140002349:	74 e5                	je     140002330 <_FindPESectionExec+0x20>
+   14000234b:	0f b7 42 14          	movzwl 0x14(%rdx),%eax
+   14000234f:	48 8d 44 02 18       	lea    0x18(%rdx,%rax,1),%rax
+   140002354:	41 8d 50 ff          	lea    -0x1(%r8),%edx
+   140002358:	48 8d 14 92          	lea    (%rdx,%rdx,4),%rdx
+   14000235c:	48 8d 54 d0 28       	lea    0x28(%rax,%rdx,8),%rdx
+   140002361:	0f 1f 40 00          	nopl   0x0(%rax)
+   140002365:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000236c:	00 00 00 00 
+   140002370:	f6 40 27 20          	testb  $0x20,0x27(%rax)
+   140002374:	74 09                	je     14000237f <_FindPESectionExec+0x6f>
+   140002376:	48 85 c9             	test   %rcx,%rcx
+   140002379:	74 b5                	je     140002330 <_FindPESectionExec+0x20>
+   14000237b:	48 83 e9 01          	sub    $0x1,%rcx
+   14000237f:	48 83 c0 28          	add    $0x28,%rax
+   140002383:	48 39 c2             	cmp    %rax,%rdx
+   140002386:	75 e8                	jne    140002370 <_FindPESectionExec+0x60>
+   140002388:	31 c0                	xor    %eax,%eax
+   14000238a:	c3                   	ret
+   14000238b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000140002390 <_GetPEImageBase>:
+   140002390:	48 8b 05 c9 1f 00 00 	mov    0x1fc9(%rip),%rax        # 140004360 <.refptr.__ImageBase>
+   140002397:	31 d2                	xor    %edx,%edx
+   140002399:	66 81 38 4d 5a       	cmpw   $0x5a4d,(%rax)
+   14000239e:	75 0f                	jne    1400023af <_GetPEImageBase+0x1f>
+   1400023a0:	48 63 48 3c          	movslq 0x3c(%rax),%rcx
+   1400023a4:	48 01 c1             	add    %rax,%rcx
+   1400023a7:	81 39 50 45 00 00    	cmpl   $0x4550,(%rcx)
+   1400023ad:	74 09                	je     1400023b8 <_GetPEImageBase+0x28>
+   1400023af:	48 89 d0             	mov    %rdx,%rax
+   1400023b2:	c3                   	ret
+   1400023b3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   1400023b8:	66 81 79 18 0b 02    	cmpw   $0x20b,0x18(%rcx)
+   1400023be:	48 0f 44 d0          	cmove  %rax,%rdx
+   1400023c2:	48 89 d0             	mov    %rdx,%rax
+   1400023c5:	c3                   	ret
+   1400023c6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   1400023cd:	00 00 00 
+
+00000001400023d0 <_IsNonwritableInCurrentImage>:
+   1400023d0:	48 8b 15 89 1f 00 00 	mov    0x1f89(%rip),%rdx        # 140004360 <.refptr.__ImageBase>
+   1400023d7:	31 c0                	xor    %eax,%eax
+   1400023d9:	66 81 3a 4d 5a       	cmpw   $0x5a4d,(%rdx)
+   1400023de:	75 10                	jne    1400023f0 <_IsNonwritableInCurrentImage+0x20>
+   1400023e0:	4c 63 42 3c          	movslq 0x3c(%rdx),%r8
+   1400023e4:	49 01 d0             	add    %rdx,%r8
+   1400023e7:	41 81 38 50 45 00 00 	cmpl   $0x4550,(%r8)
+   1400023ee:	74 08                	je     1400023f8 <_IsNonwritableInCurrentImage+0x28>
+   1400023f0:	c3                   	ret
+   1400023f1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   1400023f8:	66 41 81 78 18 0b 02 	cmpw   $0x20b,0x18(%r8)
+   1400023ff:	75 ef                	jne    1400023f0 <_IsNonwritableInCurrentImage+0x20>
+   140002401:	45 0f b7 48 06       	movzwl 0x6(%r8),%r9d
+   140002406:	66 45 85 c9          	test   %r9w,%r9w
+   14000240a:	74 e4                	je     1400023f0 <_IsNonwritableInCurrentImage+0x20>
+   14000240c:	41 0f b7 40 14       	movzwl 0x14(%r8),%eax
+   140002411:	48 29 d1             	sub    %rdx,%rcx
+   140002414:	41 8d 51 ff          	lea    -0x1(%r9),%edx
+   140002418:	48 8d 14 92          	lea    (%rdx,%rdx,4),%rdx
+   14000241c:	49 8d 44 00 18       	lea    0x18(%r8,%rax,1),%rax
+   140002421:	4c 8d 4c d0 28       	lea    0x28(%rax,%rdx,8),%r9
+   140002426:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   14000242d:	00 00 00 
+   140002430:	44 8b 40 0c          	mov    0xc(%rax),%r8d
+   140002434:	4c 89 c2             	mov    %r8,%rdx
+   140002437:	4c 39 c1             	cmp    %r8,%rcx
+   14000243a:	72 08                	jb     140002444 <_IsNonwritableInCurrentImage+0x74>
+   14000243c:	03 50 08             	add    0x8(%rax),%edx
+   14000243f:	48 39 d1             	cmp    %rdx,%rcx
+   140002442:	72 0c                	jb     140002450 <_IsNonwritableInCurrentImage+0x80>
+   140002444:	48 83 c0 28          	add    $0x28,%rax
+   140002448:	49 39 c1             	cmp    %rax,%r9
+   14000244b:	75 e3                	jne    140002430 <_IsNonwritableInCurrentImage+0x60>
+   14000244d:	31 c0                	xor    %eax,%eax
+   14000244f:	c3                   	ret
+   140002450:	8b 40 24             	mov    0x24(%rax),%eax
+   140002453:	f7 d0                	not    %eax
+   140002455:	c1 e8 1f             	shr    $0x1f,%eax
+   140002458:	c3                   	ret
+   140002459:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000140002460 <__mingw_enum_import_library_names>:
+   140002460:	4c 8b 1d f9 1e 00 00 	mov    0x1ef9(%rip),%r11        # 140004360 <.refptr.__ImageBase>
+   140002467:	45 31 c0             	xor    %r8d,%r8d
+   14000246a:	66 41 81 3b 4d 5a    	cmpw   $0x5a4d,(%r11)
+   140002470:	75 0f                	jne    140002481 <__mingw_enum_import_library_names+0x21>
+   140002472:	49 63 53 3c          	movslq 0x3c(%r11),%rdx
+   140002476:	4c 01 da             	add    %r11,%rdx
+   140002479:	81 3a 50 45 00 00    	cmpl   $0x4550,(%rdx)
+   14000247f:	74 07                	je     140002488 <__mingw_enum_import_library_names+0x28>
+   140002481:	4c 89 c0             	mov    %r8,%rax
+   140002484:	c3                   	ret
+   140002485:	0f 1f 00             	nopl   (%rax)
+   140002488:	66 81 7a 18 0b 02    	cmpw   $0x20b,0x18(%rdx)
+   14000248e:	75 f1                	jne    140002481 <__mingw_enum_import_library_names+0x21>
+   140002490:	8b 82 90 00 00 00    	mov    0x90(%rdx),%eax
+   140002496:	85 c0                	test   %eax,%eax
+   140002498:	74 e7                	je     140002481 <__mingw_enum_import_library_names+0x21>
+   14000249a:	44 0f b7 4a 06       	movzwl 0x6(%rdx),%r9d
+   14000249f:	66 45 85 c9          	test   %r9w,%r9w
+   1400024a3:	74 dc                	je     140002481 <__mingw_enum_import_library_names+0x21>
+   1400024a5:	44 0f b7 42 14       	movzwl 0x14(%rdx),%r8d
+   1400024aa:	4a 8d 54 02 18       	lea    0x18(%rdx,%r8,1),%rdx
+   1400024af:	45 8d 41 ff          	lea    -0x1(%r9),%r8d
+   1400024b3:	4f 8d 04 80          	lea    (%r8,%r8,4),%r8
+   1400024b7:	4e 8d 54 c2 28       	lea    0x28(%rdx,%r8,8),%r10
+   1400024bc:	0f 1f 40 00          	nopl   0x0(%rax)
+   1400024c0:	44 8b 4a 0c          	mov    0xc(%rdx),%r9d
+   1400024c4:	4d 89 c8             	mov    %r9,%r8
+   1400024c7:	4c 39 c8             	cmp    %r9,%rax
+   1400024ca:	72 09                	jb     1400024d5 <__mingw_enum_import_library_names+0x75>
+   1400024cc:	44 03 42 08          	add    0x8(%rdx),%r8d
+   1400024d0:	4c 39 c0             	cmp    %r8,%rax
+   1400024d3:	72 13                	jb     1400024e8 <__mingw_enum_import_library_names+0x88>
+   1400024d5:	48 83 c2 28          	add    $0x28,%rdx
+   1400024d9:	49 39 d2             	cmp    %rdx,%r10
+   1400024dc:	75 e2                	jne    1400024c0 <__mingw_enum_import_library_names+0x60>
+   1400024de:	45 31 c0             	xor    %r8d,%r8d
+   1400024e1:	4c 89 c0             	mov    %r8,%rax
+   1400024e4:	c3                   	ret
+   1400024e5:	0f 1f 00             	nopl   (%rax)
+   1400024e8:	4c 01 d8             	add    %r11,%rax
+   1400024eb:	eb 0a                	jmp    1400024f7 <__mingw_enum_import_library_names+0x97>
+   1400024ed:	0f 1f 00             	nopl   (%rax)
+   1400024f0:	83 e9 01             	sub    $0x1,%ecx
+   1400024f3:	48 83 c0 14          	add    $0x14,%rax
+   1400024f7:	44 8b 40 04          	mov    0x4(%rax),%r8d
+   1400024fb:	45 85 c0             	test   %r8d,%r8d
+   1400024fe:	75 07                	jne    140002507 <__mingw_enum_import_library_names+0xa7>
+   140002500:	8b 50 0c             	mov    0xc(%rax),%edx
+   140002503:	85 d2                	test   %edx,%edx
+   140002505:	74 d7                	je     1400024de <__mingw_enum_import_library_names+0x7e>
+   140002507:	85 c9                	test   %ecx,%ecx
+   140002509:	7f e5                	jg     1400024f0 <__mingw_enum_import_library_names+0x90>
+   14000250b:	44 8b 40 0c          	mov    0xc(%rax),%r8d
+   14000250f:	4d 01 d8             	add    %r11,%r8
+   140002512:	4c 89 c0             	mov    %r8,%rax
+   140002515:	c3                   	ret
+   140002516:	90                   	nop
+   140002517:	90                   	nop
+   140002518:	90                   	nop
+   140002519:	90                   	nop
+   14000251a:	90                   	nop
+   14000251b:	90                   	nop
+   14000251c:	90                   	nop
+   14000251d:	90                   	nop
+   14000251e:	90                   	nop
+   14000251f:	90                   	nop
+
+0000000140002520 <___chkstk_ms>:
+   140002520:	51                   	push   %rcx
+   140002521:	50                   	push   %rax
+   140002522:	48 3d 00 10 00 00    	cmp    $0x1000,%rax
+   140002528:	48 8d 4c 24 18       	lea    0x18(%rsp),%rcx
+   14000252d:	72 19                	jb     140002548 <___chkstk_ms+0x28>
+   14000252f:	48 81 e9 00 10 00 00 	sub    $0x1000,%rcx
+   140002536:	48 83 09 00          	orq    $0x0,(%rcx)
+   14000253a:	48 2d 00 10 00 00    	sub    $0x1000,%rax
+   140002540:	48 3d 00 10 00 00    	cmp    $0x1000,%rax
+   140002546:	77 e7                	ja     14000252f <___chkstk_ms+0xf>
+   140002548:	48 29 c1             	sub    %rax,%rcx
+   14000254b:	48 83 09 00          	orq    $0x0,(%rcx)
+   14000254f:	58                   	pop    %rax
+   140002550:	59                   	pop    %rcx
+   140002551:	c3                   	ret
+   140002552:	90                   	nop
+   140002553:	90                   	nop
+   140002554:	90                   	nop
+   140002555:	90                   	nop
+   140002556:	90                   	nop
+   140002557:	90                   	nop
+   140002558:	90                   	nop
+   140002559:	90                   	nop
+   14000255a:	90                   	nop
+   14000255b:	90                   	nop
+   14000255c:	90                   	nop
+   14000255d:	90                   	nop
+   14000255e:	90                   	nop
+   14000255f:	90                   	nop
+
+0000000140002560 <_initterm_e>:
+   140002560:	56                   	push   %rsi
+   140002561:	53                   	push   %rbx
+   140002562:	48 83 ec 28          	sub    $0x28,%rsp
+   140002566:	48 89 cb             	mov    %rcx,%rbx
+   140002569:	48 89 d6             	mov    %rdx,%rsi
+   14000256c:	48 39 d1             	cmp    %rdx,%rcx
+   14000256f:	73 26                	jae    140002597 <_initterm_e+0x37>
+   140002571:	0f 1f 40 00          	nopl   0x0(%rax)
+   140002575:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   14000257c:	00 00 00 00 
+   140002580:	48 8b 03             	mov    (%rbx),%rax
+   140002583:	48 85 c0             	test   %rax,%rax
+   140002586:	74 06                	je     14000258e <_initterm_e+0x2e>
+   140002588:	ff d0                	call   *%rax
+   14000258a:	85 c0                	test   %eax,%eax
+   14000258c:	75 0b                	jne    140002599 <_initterm_e+0x39>
+   14000258e:	48 83 c3 08          	add    $0x8,%rbx
+   140002592:	48 39 f3             	cmp    %rsi,%rbx
+   140002595:	72 e9                	jb     140002580 <_initterm_e+0x20>
+   140002597:	31 c0                	xor    %eax,%eax
+   140002599:	48 83 c4 28          	add    $0x28,%rsp
+   14000259d:	5b                   	pop    %rbx
+   14000259e:	5e                   	pop    %rsi
+   14000259f:	c3                   	ret
+
+00000001400025a0 <__p__fmode>:
+   1400025a0:	48 8b 05 29 1e 00 00 	mov    0x1e29(%rip),%rax        # 1400043d0 <.refptr.__imp__fmode>
+   1400025a7:	48 8b 00             	mov    (%rax),%rax
+   1400025aa:	c3                   	ret
+   1400025ab:	90                   	nop
+   1400025ac:	90                   	nop
+   1400025ad:	90                   	nop
+   1400025ae:	90                   	nop
+   1400025af:	90                   	nop
+
+00000001400025b0 <__p__commode>:
+   1400025b0:	48 8b 05 09 1e 00 00 	mov    0x1e09(%rip),%rax        # 1400043c0 <.refptr.__imp__commode>
+   1400025b7:	48 8b 00             	mov    (%rax),%rax
+   1400025ba:	c3                   	ret
+   1400025bb:	90                   	nop
+   1400025bc:	90                   	nop
+   1400025bd:	90                   	nop
+   1400025be:	90                   	nop
+   1400025bf:	90                   	nop
+
+00000001400025c0 <__p___initenv>:
+   1400025c0:	48 8b 05 e9 1d 00 00 	mov    0x1de9(%rip),%rax        # 1400043b0 <.refptr.__imp___initenv>
+   1400025c7:	48 8b 00             	mov    (%rax),%rax
+   1400025ca:	c3                   	ret
+   1400025cb:	90                   	nop
+   1400025cc:	90                   	nop
+   1400025cd:	90                   	nop
+   1400025ce:	90                   	nop
+   1400025cf:	90                   	nop
+
+00000001400025d0 <_get_invalid_parameter_handler>:
+   1400025d0:	48 8b 05 99 4b 00 00 	mov    0x4b99(%rip),%rax        # 140007170 <handler>
+   1400025d7:	c3                   	ret
+   1400025d8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   1400025df:	00 
+
+00000001400025e0 <_set_invalid_parameter_handler>:
+   1400025e0:	48 89 c8             	mov    %rcx,%rax
+   1400025e3:	48 87 05 86 4b 00 00 	xchg   %rax,0x4b86(%rip)        # 140007170 <handler>
+   1400025ea:	c3                   	ret
+   1400025eb:	90                   	nop
+   1400025ec:	90                   	nop
+   1400025ed:	90                   	nop
+   1400025ee:	90                   	nop
+   1400025ef:	90                   	nop
+
+00000001400025f0 <_configthreadlocale>:
+   1400025f0:	83 f9 01             	cmp    $0x1,%ecx
+   1400025f3:	74 0b                	je     140002600 <_configthreadlocale+0x10>
+   1400025f5:	b8 02 00 00 00       	mov    $0x2,%eax
+   1400025fa:	c3                   	ret
+   1400025fb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   140002600:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+   140002605:	c3                   	ret
+   140002606:	90                   	nop
+   140002607:	90                   	nop
+   140002608:	90                   	nop
+   140002609:	90                   	nop
+   14000260a:	90                   	nop
+   14000260b:	90                   	nop
+   14000260c:	90                   	nop
+   14000260d:	90                   	nop
+   14000260e:	90                   	nop
+   14000260f:	90                   	nop
+
+0000000140002610 <__acrt_iob_func>:
+   140002610:	53                   	push   %rbx
+   140002611:	48 83 ec 20          	sub    $0x20,%rsp
+   140002615:	89 cb                	mov    %ecx,%ebx
+   140002617:	e8 24 00 00 00       	call   140002640 <__iob_func>
+   14000261c:	89 d9                	mov    %ebx,%ecx
+   14000261e:	48 8d 14 49          	lea    (%rcx,%rcx,2),%rdx
+   140002622:	48 c1 e2 04          	shl    $0x4,%rdx
+   140002626:	48 01 d0             	add    %rdx,%rax
+   140002629:	48 83 c4 20          	add    $0x20,%rsp
+   14000262d:	5b                   	pop    %rbx
+   14000262e:	c3                   	ret
+   14000262f:	90                   	nop
+
+0000000140002630 <__C_specific_handler>:
+   140002630:	ff 25 7a 5b 00 00    	jmp    *0x5b7a(%rip)        # 1400081b0 <__imp___C_specific_handler>
+   140002636:	90                   	nop
+   140002637:	90                   	nop
+
+0000000140002638 <__getmainargs>:
+   140002638:	ff 25 7a 5b 00 00    	jmp    *0x5b7a(%rip)        # 1400081b8 <__imp___getmainargs>
+   14000263e:	90                   	nop
+   14000263f:	90                   	nop
+
+0000000140002640 <__iob_func>:
+   140002640:	ff 25 82 5b 00 00    	jmp    *0x5b82(%rip)        # 1400081c8 <__imp___iob_func>
+   140002646:	90                   	nop
+   140002647:	90                   	nop
+
+0000000140002648 <__set_app_type>:
+   140002648:	ff 25 82 5b 00 00    	jmp    *0x5b82(%rip)        # 1400081d0 <__imp___set_app_type>
+   14000264e:	90                   	nop
+   14000264f:	90                   	nop
+
+0000000140002650 <__setusermatherr>:
+   140002650:	ff 25 82 5b 00 00    	jmp    *0x5b82(%rip)        # 1400081d8 <__imp___setusermatherr>
+   140002656:	90                   	nop
+   140002657:	90                   	nop
+
+0000000140002658 <_amsg_exit>:
+   140002658:	ff 25 82 5b 00 00    	jmp    *0x5b82(%rip)        # 1400081e0 <__imp__amsg_exit>
+   14000265e:	90                   	nop
+   14000265f:	90                   	nop
+
+0000000140002660 <_cexit>:
+   140002660:	ff 25 82 5b 00 00    	jmp    *0x5b82(%rip)        # 1400081e8 <__imp__cexit>
+   140002666:	90                   	nop
+   140002667:	90                   	nop
+
+0000000140002668 <_initterm>:
+   140002668:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008200 <__imp__initterm>
+   14000266e:	90                   	nop
+   14000266f:	90                   	nop
+
+0000000140002670 <abort>:
+   140002670:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008208 <__imp_abort>
+   140002676:	90                   	nop
+   140002677:	90                   	nop
+
+0000000140002678 <_crt_atexit>:
+   140002678:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008210 <__imp__crt_atexit>
+   14000267e:	90                   	nop
+   14000267f:	90                   	nop
+
+0000000140002680 <calloc>:
+   140002680:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008218 <__imp_calloc>
+   140002686:	90                   	nop
+   140002687:	90                   	nop
+
+0000000140002688 <exit>:
+   140002688:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008220 <__imp_exit>
+   14000268e:	90                   	nop
+   14000268f:	90                   	nop
+
+0000000140002690 <fprintf>:
+   140002690:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008228 <__imp_fprintf>
+   140002696:	90                   	nop
+   140002697:	90                   	nop
+
+0000000140002698 <free>:
+   140002698:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008230 <__imp_free>
+   14000269e:	90                   	nop
+   14000269f:	90                   	nop
+
+00000001400026a0 <malloc>:
+   1400026a0:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008238 <__imp_malloc>
+   1400026a6:	90                   	nop
+   1400026a7:	90                   	nop
+
+00000001400026a8 <memcpy>:
+   1400026a8:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008240 <__imp_memcpy>
+   1400026ae:	90                   	nop
+   1400026af:	90                   	nop
+
+00000001400026b0 <signal>:
+   1400026b0:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008248 <__imp_signal>
+   1400026b6:	90                   	nop
+   1400026b7:	90                   	nop
+
+00000001400026b8 <strlen>:
+   1400026b8:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008250 <__imp_strlen>
+   1400026be:	90                   	nop
+   1400026bf:	90                   	nop
+
+00000001400026c0 <strncmp>:
+   1400026c0:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008258 <__imp_strncmp>
+   1400026c6:	90                   	nop
+   1400026c7:	90                   	nop
+
+00000001400026c8 <vfprintf>:
+   1400026c8:	ff 25 92 5b 00 00    	jmp    *0x5b92(%rip)        # 140008260 <__imp_vfprintf>
+   1400026ce:	90                   	nop
+   1400026cf:	90                   	nop
+
+00000001400026d0 <VirtualQuery>:
+   1400026d0:	ff 25 ca 5a 00 00    	jmp    *0x5aca(%rip)        # 1400081a0 <__imp_VirtualQuery>
+   1400026d6:	90                   	nop
+   1400026d7:	90                   	nop
+
+00000001400026d8 <VirtualProtect>:
+   1400026d8:	ff 25 ba 5a 00 00    	jmp    *0x5aba(%rip)        # 140008198 <__imp_VirtualProtect>
+   1400026de:	90                   	nop
+   1400026df:	90                   	nop
+
+00000001400026e0 <TlsGetValue>:
+   1400026e0:	ff 25 aa 5a 00 00    	jmp    *0x5aaa(%rip)        # 140008190 <__imp_TlsGetValue>
+   1400026e6:	90                   	nop
+   1400026e7:	90                   	nop
+
+00000001400026e8 <Sleep>:
+   1400026e8:	ff 25 9a 5a 00 00    	jmp    *0x5a9a(%rip)        # 140008188 <__imp_Sleep>
+   1400026ee:	90                   	nop
+   1400026ef:	90                   	nop
+
+00000001400026f0 <SetUnhandledExceptionFilter>:
+   1400026f0:	ff 25 8a 5a 00 00    	jmp    *0x5a8a(%rip)        # 140008180 <__imp_SetUnhandledExceptionFilter>
+   1400026f6:	90                   	nop
+   1400026f7:	90                   	nop
+
+00000001400026f8 <LeaveCriticalSection>:
+   1400026f8:	ff 25 7a 5a 00 00    	jmp    *0x5a7a(%rip)        # 140008178 <__imp_LeaveCriticalSection>
+   1400026fe:	90                   	nop
+   1400026ff:	90                   	nop
+
+0000000140002700 <InitializeCriticalSection>:
+   140002700:	ff 25 6a 5a 00 00    	jmp    *0x5a6a(%rip)        # 140008170 <__imp_InitializeCriticalSection>
+   140002706:	90                   	nop
+   140002707:	90                   	nop
+
+0000000140002708 <GetLastError>:
+   140002708:	ff 25 5a 5a 00 00    	jmp    *0x5a5a(%rip)        # 140008168 <__imp_GetLastError>
+   14000270e:	90                   	nop
+   14000270f:	90                   	nop
+
+0000000140002710 <EnterCriticalSection>:
+   140002710:	ff 25 4a 5a 00 00    	jmp    *0x5a4a(%rip)        # 140008160 <__imp_EnterCriticalSection>
+   140002716:	90                   	nop
+   140002717:	90                   	nop
+
+0000000140002718 <DeleteCriticalSection>:
+   140002718:	ff 25 3a 5a 00 00    	jmp    *0x5a3a(%rip)        # 140008158 <__IAT_start__>
+   14000271e:	90                   	nop
+   14000271f:	90                   	nop
+
+0000000140002720 <register_frame_ctor>:
+   140002720:	e9 0b ed ff ff       	jmp    140001430 <__gcc_register_frame>
+   140002725:	90                   	nop
+   140002726:	90                   	nop
+   140002727:	90                   	nop
+   140002728:	90                   	nop
+   140002729:	90                   	nop
+   14000272a:	90                   	nop
+   14000272b:	90                   	nop
+   14000272c:	90                   	nop
+   14000272d:	90                   	nop
+   14000272e:	90                   	nop
+   14000272f:	90                   	nop

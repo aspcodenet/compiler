@@ -1,5 +1,6 @@
 .intel_syntax noprefix
-.global main
+.text
+.global add
 add:
     push ebp
     mov ebp, esp
@@ -17,6 +18,7 @@ add:
     add esp, 16
     pop ebp
     ret
+.global main
 main:
     push ebp
     mov ebp, esp

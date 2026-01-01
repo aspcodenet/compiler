@@ -1,4 +1,5 @@
 .intel_syntax noprefix
+.text
 .global main
 main:
     push rbp
@@ -17,7 +18,8 @@ main:
     mov BYTE PTR [rbp - 5], al
     movsxd rax, DWORD PTR [rbp - 4]
     push rax
-    movsx rax, BYTE PTR [rbp - 5]
+    movsx eax, BYTE PTR [rbp - 5]
+    movsxd rax, eax
     pop rbx
     add rbx, rax
     mov rax, rbx

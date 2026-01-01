@@ -15,6 +15,6 @@ public:
     std::string generate(const TranslationUnit &tu);
 
 private:
-    void emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym) const;
+    void emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym, const std::unordered_map<std::string, const GlobalVarDecl*> &gmap) const;
     Arch arch;
 };

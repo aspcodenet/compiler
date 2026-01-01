@@ -2,7 +2,7 @@
 #include <sstream>
 #include <stdexcept>
 
-void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym) const {
+void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym, const std::unordered_map<std::string, const GlobalVarDecl*> &gmap) const {
     auto ax = (arch == Arch::X86_64) ? "rax" : "eax";
     auto bx = (arch == Arch::X86_64) ? "rbx" : "ebx";
     auto cx = (arch == Arch::X86_64) ? "rcx" : "ecx";
@@ -12,17 +12,41 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
         return;
     }
     if (auto vref = dynamic_cast<const VarRef*>(e)) {
+// first try locals/params
         auto it = sym.find(vref->name);
-        if (it == sym.end()) throw std::runtime_error("unknown variable: " + vref->name);
-        auto info = it->second;
-        if (info.type == TypeKind::Int) {
-            if (arch == Arch::X86_64) out << "    movsxd rax, DWORD PTR [rbp - " << info.offset << "]\n";
-            else out << "    mov eax, DWORD PTR [ebp - " << info.offset << "]\n";
-        } else {
-            if (arch == Arch::X86_64) out << "    movsx rax, BYTE PTR [rbp - " << info.offset << "]\n";
-            else out << "    movsx eax, BYTE PTR [ebp - " << info.offset << "]\n";
+        if (it != sym.end()) {
+            auto info = it->second;
+            if (info.type == TypeKind::Int) {
+                if (arch == Arch::X86_64) out << "    movsxd rax, DWORD PTR [rbp - " << info.offset << "]\n";
+                else out << "    mov eax, DWORD PTR [ebp - " << info.offset << "]\n";
+            } else {
+                // load into eax then sign-extend to rax on x86_64
+                out << "    movsx eax, BYTE PTR [" << (arch == Arch::X86_64 ? "rbp - " : "ebp - ") << info.offset << "]\n";
+                if (arch == Arch::X86_64) out << "    movsxd rax, eax\n";
+            }
+            return;
         }
-        return;
+        // then try globals
+        auto git = gmap.find(vref->name);
+        if (git != gmap.end()) {
+            auto g = git->second;
+            if (g->type == TypeKind::Int) {
+                if (arch == Arch::X86_64) {
+                    out << "    movsxd rax, DWORD PTR " << g->name << "[rip]\n";
+                } else {
+                    out << "    mov eax, DWORD PTR " << g->name << "\n";
+                }
+            } else {
+                // char global
+                if (arch == Arch::X86_64) {
+                    out << "    movsx rax, BYTE PTR " << g->name << "[rip]\n";
+                } else {
+                    out << "    movsx eax, BYTE PTR " << g->name << "\n";
+                }
+            }
+            return;
+        }
+        throw std::runtime_error("unknown variable: " + vref->name);
     }
     if (auto call = dynamic_cast<const CallExpr*>(e)) {
         // simple calling convention support
@@ -31,7 +55,7 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
         // x86 cdecl: push args right-to-left (4-byte slots)
         // evaluate args right-to-left so pushes work naturally
         for (int i = (int)nargs - 1; i >= 0; --i) {
-            emitExpr(call->args[i].get(), out, sym);
+            emitExpr(call->args[i].get(), out, sym, gmap);
             if (arch == Arch::X86_64) {
                 if (i >= 4) {
                     // push 64-bit slot, value in rax
@@ -61,10 +85,10 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
 
     if (auto bin = dynamic_cast<const BinaryExpr*>(e)) {
         // evaluate lhs -> ax
-        emitExpr(bin->lhs.get(), out, sym);
+        emitExpr(bin->lhs.get(), out, sym, gmap);
         out << "    push " << ax << "\n";
         // evaluate rhs -> ax
-        emitExpr(bin->rhs.get(), out, sym);
+        emitExpr(bin->rhs.get(), out, sym, gmap);
         // pop lhs into bx
         out << "    pop " << bx << "\n";
         switch (bin->op) {
@@ -95,8 +119,35 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
 std::string CodeGen::generate(const TranslationUnit &tu) {
     std::ostringstream out;
     out << ".intel_syntax noprefix\n";
-    out << ".global main\n";
+
+    std::unordered_map<std::string, const GlobalVarDecl*> gmap;
+    for (auto &g : tu.globals) gmap[g->name] = g.get();
+
+
+        // emit data
+    if (!tu.globals.empty()) {
+        out << ".data\n";
+        for (auto &g : tu.globals) {
+            out << ".global " << g->name << "\n";
+            out << g->name << ":\n";
+            if (g->init) {
+                auto lit = dynamic_cast<IntegerLiteral*>(g->init.get());
+                if (!lit) throw std::runtime_error("global initializer must be literal");
+                if (g->type == TypeKind::Int) out << "    .long " << lit->value << "\n";
+                else out << "    .byte " << (lit->value & 0xff) << "\n";
+            } else {
+                // option A: reserve in .bss/.comm:
+                out << "    .long 0\n"; // simplest, always in .data
+                // or: out << ".comm " << g->name << ", " << (g->type==TypeKind::Int?4:1) << ", " << (g->type==TypeKind::Int?4:1) << "\n";
+            }
+        }
+    }
+
+    // switch back to text section before emitting functions
+    out << ".text\n";
+
     for (const auto &f : tu.functions) {
+        out << ".global " << f->name << "\n";
         out << f->name << ":\n";
         // collect parameters and local variables and assign stack offsets
         SymMap sym;
@@ -165,7 +216,7 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
         for (const auto &s : f->body) {
             if (auto vd = dynamic_cast<VarDecl*>(s.get())) {
                 if (vd->init) {
-                    emitExpr(vd->init.get(), out, sym);
+                    emitExpr(vd->init.get(), out, sym, gmap);
                     auto info = sym.at(vd->name);
                     int off = info.offset;
                     if (info.type == TypeKind::Int) {
@@ -178,19 +229,32 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
                 }
             } else if (auto as = dynamic_cast<AssignStmt*>(s.get())) {
                 auto it = sym.find(as->name);
-                if (it == sym.end()) throw std::runtime_error("assign to unknown variable: " + as->name);
-                emitExpr(as->expr.get(), out, sym);
-                auto info = it->second;
-                int off = info.offset;
-                if (info.type == TypeKind::Int) {
-                    if (arch == Arch::X86_64) out << "    mov DWORD PTR [rbp - " << off << "], eax\n";
-                    else out << "    mov DWORD PTR [ebp - " << off << "], eax\n";
+                if (it != sym.end()) {
+                    emitExpr(as->expr.get(), out, sym, gmap);
+                    auto info = it->second;
+                    int off = info.offset;
+                    if (info.type == TypeKind::Int) {
+                        if (arch == Arch::X86_64) out << "    mov DWORD PTR [rbp - " << off << "], eax\n";
+                        else out << "    mov DWORD PTR [ebp - " << off << "], eax\n";
+                    } else {
+                        if (arch == Arch::X86_64) out << "    mov BYTE PTR [rbp - " << off << "], al\n";
+                        else out << "    mov BYTE PTR [ebp - " << off << "], al\n";
+                    }
                 } else {
-                    if (arch == Arch::X86_64) out << "    mov BYTE PTR [rbp - " << off << "], al\n";
-                    else out << "    mov BYTE PTR [ebp - " << off << "], al\n";
+                    auto git = gmap.find(as->name);
+                    if (git == gmap.end()) throw std::runtime_error("assign to unknown variable: " + as->name);
+                    emitExpr(as->expr.get(), out, sym, gmap);
+                    auto g = git->second;
+                    if (g->type == TypeKind::Int) {
+                        if (arch == Arch::X86_64) out << "    mov DWORD PTR " << g->name << "[rip], eax\n";
+                        else out << "    mov DWORD PTR " << g->name << ", eax\n";
+                    } else {
+                        if (arch == Arch::X86_64) out << "    mov BYTE PTR " << g->name << "[rip], al\n";
+                        else out << "    mov BYTE PTR " << g->name << ", al\n";
+                    }
                 }
             } else if (auto ret = dynamic_cast<ReturnStmt*>(s.get())) {
-                emitExpr(ret->expr.get(), out, sym);
+                emitExpr(ret->expr.get(), out, sym, gmap);
                 // epilogue
                 if (arch == Arch::X86_64) {
                     if (total > 0) out << "    add rsp, " << total << "\n";

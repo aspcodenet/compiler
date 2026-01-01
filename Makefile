@@ -24,6 +24,8 @@ test: $(PROG)
 	./$(PROG) test/charpack.c --arch x86 -o test/charpack_out_x86.s
 	./$(PROG) test/func.c --arch x86_64 -o test/func_out_x64.s
 	./$(PROG) test/func.c --arch x86 -o test/func_out_x86.s
+	./$(PROG) test/global.c --arch x86_64 -o test/global_out_x64.s
+	./$(PROG) test/global.c --arch x86 -o test/global_out_x86.s
 ifeq ($(OS),Windows_NT)
 	@echo "--- x86_64 output (test.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/out_x64.s"
 	@echo "--- x86 output (test.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/out_x86.s"
@@ -37,6 +39,8 @@ ifeq ($(OS),Windows_NT)
 	@echo "--- x86 output (charpack.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/charpack_out_x86.s"
 	@echo "--- x86_64 output (func.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/func_out_x64.s"
 	@echo "--- x86 output (func.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/func_out_x86.s"
+	@echo "--- x86_64 output (global.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/global_out_x64.s"
+	@echo "--- x86 output (global.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/global_out_x86.s"
 else
 	@echo "--- x86_64 output (test.c) ---" && sed -n '1,200p' test/out_x64.s
 	@echo "--- x86 output (test.c) ---" && sed -n '1,200p' test/out_x86.s
@@ -59,6 +63,7 @@ itest: test
 	powershell -NoProfile -Command "& { gcc -o test/ref_multi test/multi.c; & '.\\test\\ref_multi.exe'; $$ref=$$LASTEXITCODE; gcc -m64 -o test/multi_x64 test/multi_out_x64.s; & '.\\test\\multi_x64.exe'; if ($$LASTEXITCODE -ne $$ref) { Write-Error 'multi (x64) returned ' + $$LASTEXITCODE + ' but expected ' + $$ref; exit 1 } }"
 	powershell -NoProfile -Command "& { gcc -o test/ref_charpack test/charpack.c; & '.\\test\\ref_charpack.exe'; $$ref=$$LASTEXITCODE; gcc -m64 -o test/charpack_x64 test/charpack_out_x64.s; & '.\\test\\charpack_x64.exe'; if ($$LASTEXITCODE -ne $$ref) { Write-Error 'charpack (x64) returned ' + $$LASTEXITCODE + ' but expected ' + $$ref; exit 1 } }"
 	powershell -NoProfile -Command "& { gcc -o test/ref_func test/func.c; & '.\\test\\ref_func.exe'; $$ref=$$LASTEXITCODE; gcc -m64 -o test/func_x64 test/func_out_x64.s; & '.\\test\\func_x64.exe'; if ($$LASTEXITCODE -ne $$ref) { Write-Error 'func (x64) returned ' + $$LASTEXITCODE + ' but expected ' + $$ref; exit 1 } }"
+	powershell -NoProfile -Command "& { gcc -o test/ref_global test/global.c; & '.\\test\\ref_global.exe'; $$ref=$$LASTEXITCODE; gcc -m64 -o test/global_x64 test/global_out_x64.s; & '.\\test\\global_x64.exe'; if ($$LASTEXITCODE -ne $$ref) { Write-Error 'global (x64) returned ' + $$LASTEXITCODE + ' but expected ' + $$ref; exit 1 } }"
 
 
 clean:
