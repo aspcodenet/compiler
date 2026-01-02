@@ -12,13 +12,13 @@ $(PROG): $(SOURCES)
 	$(CXX) $(CXXFLAGS) -o $@ $(SOURCES)
 
 test: $(PROG)
-	./$(PROG) test/test.c --arch x86_64 -o test/out_x64.s
-	./$(PROG) test/expr.c --arch x86_64 -o test/expr_out_x64.s
-	./$(PROG) test/vars.c --arch x86_64 -o test/vars_out_x64.s
-	./$(PROG) test/multi.c --arch x86_64 -o test/multi_out_x64.s
-	./$(PROG) test/charpack.c --arch x86_64 -o test/charpack_out_x64.s
-	./$(PROG) test/func.c --arch x86_64 -o test/func_out_x64.s
-	./$(PROG) test/global.c --arch x86_64 -o test/global_out_x64.s
+	./$(PROG) test/test.c -o test/out_x64.s
+	./$(PROG) test/expr.c -o test/expr_out_x64.s
+	./$(PROG) test/vars.c -o test/vars_out_x64.s
+	./$(PROG) test/multi.c -o test/multi_out_x64.s
+	./$(PROG) test/charpack.c -o test/charpack_out_x64.s
+	./$(PROG) test/func.c -o test/func_out_x64.s
+	./$(PROG) test/global.c -o test/global_out_x64.s
 ifeq ($(OS),Windows_NT)
 	@echo "--- x86_64 output (test.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/out_x64.s"
 	@echo "--- x86_64 output (expr.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/expr_out_x64.s"

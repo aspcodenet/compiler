@@ -38,7 +38,7 @@ This repository contains a small, hand-written lexer, parser and code generator 
 
 ## Usage
 
-    ./c0 test/<file>.c --arch x86_64 -o out.s
+    ./c0 test/<file>.c -o out.s
 
 ## Tests / Examples
 

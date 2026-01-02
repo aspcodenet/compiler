@@ -3,9 +3,9 @@
 #include <stdexcept>
 
 void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym, const std::unordered_map<std::string, const GlobalVarDecl*> &gmap) const {
-    auto ax = (arch == Arch::X86_64) ? "rax" : "eax";
-    auto bx = (arch == Arch::X86_64) ? "rbx" : "ebx";
-    auto cx = (arch == Arch::X86_64) ? "rcx" : "ecx";
+    auto ax = "rax";
+    auto bx = "rbx";
+    auto cx = "rcx";
 
     if (auto lit = dynamic_cast<const IntegerLiteral*>(e)) {
         out << "    mov " << ax << ", " << lit->value << "\n";
@@ -17,12 +17,11 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
         if (it != sym.end()) {
             auto info = it->second;
             if (info.type == TypeKind::Int) {
-                if (arch == Arch::X86_64) out << "    movsxd rax, DWORD PTR [rbp - " << info.offset << "]\n";
-                else out << "    mov eax, DWORD PTR [ebp - " << info.offset << "]\n";
+                out << "    movsxd rax, DWORD PTR [rbp - " << info.offset << "]\n";
             } else {
                 // load into eax then sign-extend to rax on x86_64
-                out << "    movsx eax, BYTE PTR [" << (arch == Arch::X86_64 ? "rbp - " : "ebp - ") << info.offset << "]\n";
-                if (arch == Arch::X86_64) out << "    movsxd rax, eax\n";
+                out << "    movsx eax, BYTE PTR [rbp - " << info.offset << "]\n";
+                out << "    movsxd rax, eax\n";
             }
             return;
         }
@@ -31,18 +30,10 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
         if (git != gmap.end()) {
             auto g = git->second;
             if (g->type == TypeKind::Int) {
-                if (arch == Arch::X86_64) {
-                    out << "    movsxd rax, DWORD PTR " << g->name << "[rip]\n";
-                } else {
-                    out << "    mov eax, DWORD PTR " << g->name << "\n";
-                }
+                out << "    movsxd rax, DWORD PTR " << g->name << "[rip]\n";
             } else {
                 // char global
-                if (arch == Arch::X86_64) {
-                    out << "    movsx rax, BYTE PTR " << g->name << "[rip]\n";
-                } else {
-                    out << "    movsx eax, BYTE PTR " << g->name << "\n";
-                }
+                out << "    movsx rax, BYTE PTR " << g->name << "[rip]\n";
             }
             return;
         }
@@ -56,29 +47,20 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
         // evaluate args right-to-left so pushes work naturally
         for (int i = (int)nargs - 1; i >= 0; --i) {
             emitExpr(call->args[i].get(), out, sym, gmap);
-            if (arch == Arch::X86_64) {
-                if (i >= 4) {
-                    // push 64-bit slot, value in rax
-                    out << "    push " << ((arch == Arch::X86_64) ? "rax" : "eax") << "\n";
-                } else {
-                    // move into register (32-bit)
-                    const char *regs32[4] = {"ecx","edx","r8d","r9d"};
-                    out << "    mov " << regs32[i] << ", " << ((arch == Arch::X86_64) ? "eax" : "eax") << "\n";
-                }
+            if (i >= 4) {
+                // push 64-bit slot, value in rax
+                out << "    push rax\n";
             } else {
-                // x86: push 32-bit
-                out << "    push eax\n";
+                // move into register (32-bit)
+                const char *regs32[4] = {"ecx","edx","r8d","r9d"};
+                out << "    mov " << regs32[i] << ", eax\n";
             }
         }
         // call
         out << "    call " << call->callee << "\n";
         // cleanup
-        if (arch == Arch::X86_64) {
-            int pushed = (nargs > 4) ? (int)(nargs - 4) : 0;
-            if (pushed > 0) out << "    add rsp, " << (pushed * 8) << "\n";
-        } else {
-            if (nargs > 0) out << "    add esp, " << (nargs * 4) << "\n";
-        }
+        int pushed = (nargs > 4) ? (int)(nargs - 4) : 0;
+        if (pushed > 0) out << "    add rsp, " << (pushed * 8) << "\n";
         // return value in eax/rax already
         return;
     }
@@ -107,7 +89,7 @@ void CodeGen::emitExpr(const Expr *e, std::ostringstream &out, const SymMap &sym
             case BinaryOp::Div:
                 out << "    mov " << cx << ", " << ax << "\n"; // rhs
                 out << "    mov " << ax << ", " << bx << "\n"; // lhs
-                if (arch == Arch::X86_64) out << "    cqo\n"; else out << "    cdq\n";
+                out << "    cqo\n";
                 out << "    idiv " << cx << "\n";
                 break;
         }
@@ -121,27 +103,7 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
     out << ".intel_syntax noprefix\n";
 
     std::unordered_map<std::string, const GlobalVarDecl*> gmap;
-    for (auto &g : tu.globals) gmap[g->name] = g.get();
-
-
-        // emit data
-    if (!tu.globals.empty()) {
-        out << ".data\n";
-        for (auto &g : tu.globals) {
-            out << ".global " << g->name << "\n";
-            out << g->name << ":\n";
-            if (g->init) {
-                auto lit = dynamic_cast<IntegerLiteral*>(g->init.get());
-                if (!lit) throw std::runtime_error("global initializer must be literal");
-                if (g->type == TypeKind::Int) out << "    .long " << lit->value << "\n";
-                else out << "    .byte " << (lit->value & 0xff) << "\n";
-            } else {
-                // option A: reserve in .bss/.comm:
-                out << "    .long 0\n"; // simplest, always in .data
-                // or: out << ".comm " << g->name << ", " << (g->type==TypeKind::Int?4:1) << ", " << (g->type==TypeKind::Int?4:1) << "\n";
-            }
-        }
-    }
+    emitData(tu, gmap, out);
 
     // switch back to text section before emitting functions
     out << ".text\n";
@@ -181,36 +143,20 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
             }
         }
         int total = ((offset + 15) / 16) * 16; // align to 16
-        // prologue
-        if (arch == Arch::X86_64) {
-            out << "    push rbp\n";
-            out << "    mov rbp, rsp\n";
-            if (total > 0) out << "    sub rsp, " << total << "\n";
-            // move parameters from registers/stack into locals (support up to 4 params)
-            for (size_t i = 0; i < f->params.size(); ++i) {
-                auto &p = f->params[i];
-                auto info = sym.at(p->name);
-                int off = info.offset;
-                if (i >= 4) throw std::runtime_error("more than 4 parameters not supported for x86_64 yet");
-                const char *regs32[4] = {"ecx","edx","r8d","r9d"};
-                const char *regs8[4] = {"cl","dl","r8b","r9b"};
-                if (p->type == TypeKind::Int) out << "    mov DWORD PTR [rbp - " << off << "], " << regs32[i] << "\n";
-                else out << "    mov BYTE PTR [rbp - " << off << "], " << regs8[i] << "\n";
-            }
-        } else {
-            out << "    push ebp\n";
-            out << "    mov ebp, esp\n";
-            if (total > 0) out << "    sub esp, " << total << "\n";
-            // params are at [ebp + 8 + 4*i]
-            for (size_t i = 0; i < f->params.size(); ++i) {
-                auto &p = f->params[i];
-                auto info = sym.at(p->name);
-                int off = info.offset;
-                if (p->type == TypeKind::Int) out << "    mov eax, DWORD PTR [ebp + " << (8 + 4*i) << "]\n";
-                else out << "    mov al, BYTE PTR [ebp + " << (8 + 4*i) << "]\n";
-                if (p->type == TypeKind::Int) out << "    mov DWORD PTR [ebp - " << off << "], eax\n";
-                else out << "    mov BYTE PTR [ebp - " << off << "], al\n";
-            }
+        // prologue (x86_64)
+        out << "    push rbp\n";
+        out << "    mov rbp, rsp\n";
+        if (total > 0) out << "    sub rsp, " << total << "\n";
+        // move parameters from registers into locals (support up to 4 params)
+        for (size_t i = 0; i < f->params.size(); ++i) {
+            auto &p = f->params[i];
+            auto info = sym.at(p->name);
+            int off = info.offset;
+            if (i >= 4) throw std::runtime_error("more than 4 parameters not supported for x86_64 yet");
+            const char *regs32[4] = {"ecx","edx","r8d","r9d"};
+            const char *regs8[4] = {"cl","dl","r8b","r9b"};
+            if (p->type == TypeKind::Int) out << "    mov DWORD PTR [rbp - " << off << "], " << regs32[i] << "\n";
+            else out << "    mov BYTE PTR [rbp - " << off << "], " << regs8[i] << "\n";
         }
         // emit statements
         for (const auto &s : f->body) {
@@ -220,11 +166,9 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
                     auto info = sym.at(vd->name);
                     int off = info.offset;
                     if (info.type == TypeKind::Int) {
-                        if (arch == Arch::X86_64) out << "    mov DWORD PTR [rbp - " << off << "], eax\n";
-                        else out << "    mov DWORD PTR [ebp - " << off << "], eax\n";
+                        out << "    mov DWORD PTR [rbp - " << off << "], eax\n";
                     } else {
-                        if (arch == Arch::X86_64) out << "    mov BYTE PTR [rbp - " << off << "], al\n";
-                        else out << "    mov BYTE PTR [ebp - " << off << "], al\n";
+                        out << "    mov BYTE PTR [rbp - " << off << "], al\n";
                     }
                 }
             } else if (auto as = dynamic_cast<AssignStmt*>(s.get())) {
@@ -234,11 +178,9 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
                     auto info = it->second;
                     int off = info.offset;
                     if (info.type == TypeKind::Int) {
-                        if (arch == Arch::X86_64) out << "    mov DWORD PTR [rbp - " << off << "], eax\n";
-                        else out << "    mov DWORD PTR [ebp - " << off << "], eax\n";
+                        out << "    mov DWORD PTR [rbp - " << off << "], eax\n";
                     } else {
-                        if (arch == Arch::X86_64) out << "    mov BYTE PTR [rbp - " << off << "], al\n";
-                        else out << "    mov BYTE PTR [ebp - " << off << "], al\n";
+                        out << "    mov BYTE PTR [rbp - " << off << "], al\n";
                     }
                 } else {
                     auto git = gmap.find(as->name);
@@ -246,27 +188,44 @@ std::string CodeGen::generate(const TranslationUnit &tu) {
                     emitExpr(as->expr.get(), out, sym, gmap);
                     auto g = git->second;
                     if (g->type == TypeKind::Int) {
-                        if (arch == Arch::X86_64) out << "    mov DWORD PTR " << g->name << "[rip], eax\n";
-                        else out << "    mov DWORD PTR " << g->name << ", eax\n";
+                        out << "    mov DWORD PTR " << g->name << "[rip], eax\n";
                     } else {
-                        if (arch == Arch::X86_64) out << "    mov BYTE PTR " << g->name << "[rip], al\n";
-                        else out << "    mov BYTE PTR " << g->name << ", al\n";
+                        out << "    mov BYTE PTR " << g->name << "[rip], al\n";
                     }
                 }
             } else if (auto ret = dynamic_cast<ReturnStmt*>(s.get())) {
                 emitExpr(ret->expr.get(), out, sym, gmap);
-                // epilogue
-                if (arch == Arch::X86_64) {
-                    if (total > 0) out << "    add rsp, " << total << "\n";
-                    out << "    pop rbp\n";
-                    out << "    ret\n";
-                } else {
-                    if (total > 0) out << "    add esp, " << total << "\n";
-                    out << "    pop ebp\n";
-                    out << "    ret\n";
-                }
+                // epilogue (x86_64)
+                if (total > 0) out << "    add rsp, " << total << "\n";
+                out << "    pop rbp\n";
+                out << "    ret\n";
             }
         }
     }
     return out.str();
+}
+
+void CodeGen::emitData(const TranslationUnit & tu, std::unordered_map<std::string, const GlobalVarDecl *> &gmap, std::ostringstream &out)
+{
+    for (auto &g : tu.globals) gmap[g->name] = g.get();
+
+
+        // emit data
+    if (!tu.globals.empty()) {
+        out << ".data\n";
+        for (auto &g : tu.globals) {
+            out << ".global " << g->name << "\n";
+            out << g->name << ":\n";
+            if (g->init) {
+                auto lit = dynamic_cast<IntegerLiteral*>(g->init.get());
+                if (!lit) throw std::runtime_error("global initializer must be literal");
+                if (g->type == TypeKind::Int) out << "    .long " << lit->value << "\n";
+                else out << "    .byte " << (lit->value & 0xff) << "\n";
+            } else {
+                // option A: reserve in .bss/.comm:
+                out << "    .long 0\n"; // simplest, always in .data
+                // or: out << ".comm " << g->name << ", " << (g->type==TypeKind::Int?4:1) << ", " << (g->type==TypeKind::Int?4:1) << "\n";
+            }
+        }
+    }
 }

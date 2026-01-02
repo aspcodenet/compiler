@@ -8,20 +8,15 @@
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        std::cerr << "usage: c0 <input.c> [--arch x86_64] [-o out.s]\n";
+        std::cerr << "usage: c0 <input.c> [-o out.s]\n";
         return 1;
     }
     std::string inputPath;
     std::string outPath = "out.s";
-    Arch arch = Arch::X86_64;
     inputPath = argv[1];
     for (int i = 2; i < argc; ++i) {
         std::string a = argv[i];
-        if (a == "--arch" && i + 1 < argc) {
-            std::string v = argv[++i];
-            if (v == "x86_64") arch = Arch::X86_64;
-            else { std::cerr << "unknown arch: " << v << '\n'; return 1; }
-        } else if (a == "-o" && i + 1 < argc) {
+        if (a == "-o" && i + 1 < argc) {
             outPath = argv[++i];
         }
     }
@@ -36,7 +31,7 @@ int main(int argc, char **argv) {
         Lexer lex(src);
         Parser p(lex);
         auto tu = p.parse();
-        CodeGen cg(arch);
+        CodeGen cg;
         std::string asmOut = cg.generate(*tu);
         std::ofstream out(outPath);
         out << asmOut;
