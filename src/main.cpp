@@ -8,7 +8,7 @@
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        std::cerr << "usage: c0 <input.c> [--arch x86|x86_64] [-o out.s]\n";
+        std::cerr << "usage: c0 <input.c> [--arch x86_64] [-o out.s]\n";
         return 1;
     }
     std::string inputPath;
@@ -19,8 +19,7 @@ int main(int argc, char **argv) {
         std::string a = argv[i];
         if (a == "--arch" && i + 1 < argc) {
             std::string v = argv[++i];
-            if (v == "x86") arch = Arch::X86;
-            else if (v == "x86_64") arch = Arch::X86_64;
+            if (v == "x86_64") arch = Arch::X86_64;
             else { std::cerr << "unknown arch: " << v << '\n'; return 1; }
         } else if (a == "-o" && i + 1 < argc) {
             outPath = argv[++i];

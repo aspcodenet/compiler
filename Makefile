@@ -13,45 +13,28 @@ $(PROG): $(SOURCES)
 
 test: $(PROG)
 	./$(PROG) test/test.c --arch x86_64 -o test/out_x64.s
-	./$(PROG) test/test.c --arch x86 -o test/out_x86.s
 	./$(PROG) test/expr.c --arch x86_64 -o test/expr_out_x64.s
-	./$(PROG) test/expr.c --arch x86 -o test/expr_out_x86.s
 	./$(PROG) test/vars.c --arch x86_64 -o test/vars_out_x64.s
-	./$(PROG) test/vars.c --arch x86 -o test/vars_out_x86.s
 	./$(PROG) test/multi.c --arch x86_64 -o test/multi_out_x64.s
-	./$(PROG) test/multi.c --arch x86 -o test/multi_out_x86.s
 	./$(PROG) test/charpack.c --arch x86_64 -o test/charpack_out_x64.s
-	./$(PROG) test/charpack.c --arch x86 -o test/charpack_out_x86.s
 	./$(PROG) test/func.c --arch x86_64 -o test/func_out_x64.s
-	./$(PROG) test/func.c --arch x86 -o test/func_out_x86.s
 	./$(PROG) test/global.c --arch x86_64 -o test/global_out_x64.s
-	./$(PROG) test/global.c --arch x86 -o test/global_out_x86.s
 ifeq ($(OS),Windows_NT)
 	@echo "--- x86_64 output (test.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/out_x64.s"
-	@echo "--- x86 output (test.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/out_x86.s"
 	@echo "--- x86_64 output (expr.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/expr_out_x64.s"
-	@echo "--- x86 output (expr.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/expr_out_x86.s"
 	@echo "--- x86_64 output (vars.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/vars_out_x64.s"
-	@echo "--- x86 output (vars.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/vars_out_x86.s"
 	@echo "--- x86_64 output (multi.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/multi_out_x64.s"
-	@echo "--- x86 output (multi.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/multi_out_x86.s"
 	@echo "--- x86_64 output (charpack.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/charpack_out_x64.s"
-	@echo "--- x86 output (charpack.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/charpack_out_x86.s"
 	@echo "--- x86_64 output (func.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/func_out_x64.s"
-	@echo "--- x86 output (func.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/func_out_x86.s"
 	@echo "--- x86_64 output (global.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/global_out_x64.s"
-	@echo "--- x86 output (global.c) ---" & powershell -NoProfile -Command "Get-Content -TotalCount 200 test/global_out_x86.s"
 else
 	@echo "--- x86_64 output (test.c) ---" && sed -n '1,200p' test/out_x64.s
-	@echo "--- x86 output (test.c) ---" && sed -n '1,200p' test/out_x86.s
 	@echo "--- x86_64 output (expr.c) ---" && sed -n '1,200p' test/expr_out_x64.s
-	@echo "--- x86 output (expr.c) ---" && sed -n '1,200p' test/expr_out_x86.s
 	@echo "--- x86_64 output (vars.c) ---" && sed -n '1,200p' test/vars_out_x64.s
-	@echo "--- x86 output (vars.c) ---" && sed -n '1,200p' test/vars_out_x86.s
 	@echo "--- x86_64 output (multi.c) ---" && sed -n '1,200p' test/multi_out_x64.s
-	@echo "--- x86 output (multi.c) ---" && sed -n '1,200p' test/multi_out_x86.s
 	@echo "--- x86_64 output (charpack.c) ---" && sed -n '1,200p' test/charpack_out_x64.s
-	@echo "--- x86 output (charpack.c) ---" && sed -n '1,200p' test/charpack_out_x86.s
+	@echo "--- x86_64 output (func.c) ---" && sed -n '1,200p' test/func_out_x64.s
+	@echo "--- x86_64 output (global.c) ---" && sed -n '1,200p' test/global_out_x64.s
 endif
 
 itest: test
@@ -67,6 +50,6 @@ itest: test
 
 
 clean:
-	rm -f $(PROG) test/out_*.s test/*_x64 test/*_x86
+	rm -f $(PROG) test/out_*.s test/*_x64
 
 .PHONY: all clean test itest

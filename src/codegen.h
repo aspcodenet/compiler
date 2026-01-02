@@ -4,7 +4,7 @@
 #include <unordered_map>
 #include <sstream>
 
-enum class Arch { X86, X86_64 };
+enum class Arch { X86_64 };
 
 struct SymInfo { int offset; TypeKind type; int size; };
 using SymMap = std::unordered_map<std::string, SymInfo>;
